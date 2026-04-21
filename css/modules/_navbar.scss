@@ -1,0 +1,156 @@
+// ── NAVBAR ──────────────────────────────────────────────
+// All values reference theme.json presets via WP CSS variables:
+//
+//  Colors   → --wp--preset--color--{slug}
+//  Fonts    → --wp--preset--font-family--{slug}
+//  Sizes    → --wp--preset--font-size--{slug}
+
+nav {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  background: rgba(18, 22, 34, 0.92); // nav-bg with opacity — CSS variables can't be used inside rgba()
+  backdrop-filter: blur(8px);
+  padding: 0 32px;
+  height: 62px;
+}
+
+// Logo
+.nav-logo {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  text-decoration: none;
+  margin-right: 32px;
+  flex-shrink: 0;
+
+  &-icon {
+    width: 36px;
+    height: 36px;
+    background: var(--color-primary);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  &-text {
+    font-weight: 700;
+    font-size: var(--font-size-md);
+    color: var(--color-base);
+    letter-spacing: -0.3px;
+  }
+}
+
+// Links
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  list-style: none;
+  flex: 1;
+
+  a {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    text-decoration: none;
+    color: rgba(255, 255, 255, 0.82);
+    font-family: var(--font-primary);
+    font-size: var(--font-size-sm);
+    font-weight: 400;
+    padding: 8px 12px;
+    border-radius: 6px;
+    transition: color 0.2s, background 0.2s;
+    white-space: nowrap;
+
+    &:hover {
+      color: var(--color-base);
+      background: rgba(255, 255, 255, 0.07);
+    }
+
+    svg { opacity: 0.6; }
+  }
+}
+
+// Separator
+.nav-sep {
+  width: 1px;
+  height: 30px;
+  border-left: 1.5px dashed rgba(255, 255, 255, 0.22);
+  margin: 0 16px;
+  flex-shrink: 0;
+}
+
+// Actions
+.nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.nav-login {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: rgba(255, 255, 255, 0.82);
+  font-family: var(--font-primary);
+  font-size: var(--font-size-sm);
+  font-weight: 400;
+  cursor: pointer;
+  padding: 8px 12px;
+  border-radius: 6px;
+  transition: color 0.2s, background 0.2s;
+  white-space: nowrap;
+  text-decoration: none;
+
+  &:hover {
+    color: var(--color-base);
+    background: rgba(255, 255, 255, 0.07);
+  }
+}
+
+.btn-add {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  color: var(--color-base);
+  padding: 8px 18px;
+  border-radius: 8px;
+  font-family: var(--font-primary);
+  font-size: var(--font-size-sm);
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.2s, border-color 0.2s;
+  white-space: nowrap;
+
+  &:hover {
+    background: rgba(255, 255, 255, 0.16);
+    border-color: rgba(255, 255, 255, 0.3);
+  }
+}
+
+.nav-hamburger {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  cursor: pointer;
+  margin-left: 8px;
+  color: rgba(255, 255, 255, 0.7);
+  border-radius: 6px;
+  transition: background 0.2s;
+
+  &:hover {
+    background: rgba(255, 255, 255, 0.08);
+    color: var(--color-base);
+  }
+}

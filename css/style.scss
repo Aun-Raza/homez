@@ -1,0 +1,21 @@
+// ── PARTIALS ────────────────────────────────────────────
+
+@use 'modules/variables';
+@use 'modules/navbar';
+@use 'modules/hero';
+ 
+// ── GLOBAL RESET ────────────────────────────────────────
+ 
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+ 
+body {
+  font-family: var(--font-primary);
+  background: var(--color--contrast);
+}
+ 

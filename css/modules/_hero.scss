@@ -1,0 +1,225 @@
+// ── HERO / HEADER ───────────────────────────────────────
+// All values reference theme.json presets via WP CSS variables:
+//
+//  Colors   → --wp--preset--color--{slug}
+//  Fonts    → --wp--preset--font-family--{slug}
+//  Sizes    → --wp--preset--font-size--{slug}
+
+.hero {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  min-height: 560px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+
+  &-bg {
+    position: absolute;
+    inset: 0;
+    // Replace with your own WordPress media URL:
+    // background-image: url('<?php echo get_template_directory_uri(); ?>/images/hero.jpg');
+    background-image: url('https://images.unsplash.com/photo-1570129477492-45c003edd2be?w=1920&q=80');
+    background-size: cover;
+    background-position: center 40%;
+    filter: brightness(0.6);
+
+    &::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        to bottom,
+        rgba(8, 12, 24, 0.55) 0%,
+        rgba(8, 12, 24, 0.3) 40%,
+        rgba(8, 12, 24, 0.55) 100%
+      );
+    }
+  }
+
+  &-content {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+    padding: 0 20px;
+  }
+
+  &-eyebrow {
+    font-family: var(--font-primary);
+    font-size: var(--font-size-xs);
+    font-weight: 500;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.7);
+    margin-bottom: 14px;
+  }
+
+  &-title {
+    font-family: var(--font-display);
+    font-size: var(--font-size-hero);
+    font-weight: 700;
+    color: var(--color-base);
+    line-height: 1.1;
+    margin-bottom: 16px;
+    text-shadow: 0 2px 20px rgba(0, 0, 0, 0.3);
+  }
+
+  &-subtitle {
+    font-family: var(--font-primary);
+    font-size: var(--font-size-sm);
+    color: rgba(255, 255, 255, 0.75);
+    font-weight: 300;
+    margin-bottom: 40px;
+    letter-spacing: 0.2px;
+  }
+
+  &-stats {
+    position: relative;
+    z-index: 2;
+    margin-top: 40px;
+    display: flex;
+    gap: 48px;
+    justify-content: center;
+  }
+}
+
+// ── SEARCH CARD ─────────────────────────────────────────
+
+.search-card {
+  background: var(--color-base);
+  border-radius: 12px;
+  width: min(660px, 90vw);
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.35);
+}
+
+.search-tabs {
+  display: flex;
+  border-bottom: 1px solid var(--color-border-light);
+  padding: 0 20px;
+  width: fit-content;
+}
+
+.tab {
+  padding: 14px 16px;
+  font-family: var(--font-primary);
+  font-size: var(--font-size-sm);
+  font-weight: 500;
+  color: var(--color-text-muted);
+  cursor: pointer;
+  border-bottom: 2px solid transparent;
+  margin-bottom: -1px;
+  transition: color 0.2s, border-color 0.2s;
+  user-select: none;
+
+  &:first-child { padding-left: 0; }
+
+  &.active {
+    color: var(--color-text-dark);
+    border-bottom-color: var(--color-text-dark);
+  }
+
+  &:hover:not(.active) {
+    color: var(--color-text-dark);
+  }
+}
+
+.search-bar {
+  display: flex;
+  align-items: center;
+  padding: 14px 16px;
+  gap: 10px;
+}
+
+.search-icon {
+  flex-shrink: 0;
+  color: var(--color-text-muted);
+}
+
+.search-input {
+  flex: 1;
+  border: none;
+  outline: none;
+  font-family: var(--font-primary);
+  font-size: var(--font-size-sm);
+  color: var(--color-text-dark);
+  background: transparent;
+
+  &::placeholder {
+    color: var(--color-text-muted);
+  }
+}
+
+.divider-v {
+  width: 1px;
+  height: 20px;
+  background: var(--color-border);
+  flex-shrink: 0;
+}
+
+.advanced-btn {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-primary);
+  font-size: var(--font-size-sm);
+  font-weight: 500;
+  color: var(--color-text-muted);
+  white-space: nowrap;
+  cursor: pointer;
+  transition: color 0.2s;
+  background: none;
+  border: none;
+
+  &:hover {
+    color: var(--color-text-dark);
+  }
+}
+
+.search-submit {
+  width: 40px;
+  height: 40px;
+  background: var(--color-primary);
+  border: none;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background 0.2s, transform 0.15s;
+
+  &:hover {
+    background: var(--color-primary-dark);
+    transform: scale(1.05);
+  }
+}
+
+// ── STATS ───────────────────────────────────────────────
+
+.stat {
+  text-align: center;
+
+  &-num {
+    font-family: var(--font-primary);
+    font-size: var(--font-size-lg);
+    font-weight: 700;
+    color: var(--color-base);
+    line-height: 1;
+  }
+
+  &-label {
+    font-family: var(--font-primary);
+    font-size: var(--font-size-xs);
+    color: rgba(255, 255, 255, 0.55);
+    margin-top: 4px;
+    letter-spacing: 0.3px;
+  }
+
+  &-divider {
+    width: 1px;
+    background: rgba(255, 255, 255, 0.15);
+    align-self: stretch;
+  }
+}

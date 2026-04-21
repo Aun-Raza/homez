@@ -1,0 +1,17 @@
+{
+  "$schema": "https://schemas.wp.org/wp/6.5/theme.json",
+  "version": 2,
+  "settings": {
+    "color": {
+      "custom": false,
+      "customGradient": false
+    },
+    "typography": {
+      "customFontSize": false,
+      "dropCap": false
+    },
+    "spacing": {
+      "customSpacingSize": false
+    }
+  }
+}

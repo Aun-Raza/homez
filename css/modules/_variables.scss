@@ -1,0 +1,35 @@
+// css/modules/_variables.scss
+
+:root {
+  // ── Colors ──────────────────────────────
+  --color-base:         #ffffff;
+  --color-contrast:     #0a0f1a;
+  --color-primary:      #f05a28;
+  --color-primary-dark: #d94e20;
+  --color-nav-bg:       #121622;
+  --color-text-dark:    #333333;
+  --color-text-muted:   #888888;
+  --color-border-light: #f0f0f0;
+  --color-border:       #e5e5e5;
+
+  // ── Typography ──────────────────────────
+  --font-primary:  'Poppins', sans-serif;
+  --font-display:  'Playfair Display', serif;
+
+  --font-size-xs:      0.75rem;
+  --font-size-sm:      0.875rem;
+  --font-size-md:      1.125rem;
+  --font-size-lg:      1.75rem;
+  --font-size-xl:      2.25rem;
+  --font-size-hero:    clamp(2.625rem, 5vw, 4.25rem);
+
+  // ── Spacing ─────────────────────────────
+  --space-1: clamp(1.5rem, 5vw, 2rem);
+  --space-2: clamp(1.8rem, 1.8rem + ((1vw - 0.48rem) * 2.885), 3rem);
+  --space-3: clamp(2.5rem, 8vw, 4.5rem);
+  --space-4: clamp(3.75rem, 10vw, 7rem);
+
+  // ── Layout ──────────────────────────────
+  --content-width: 800px;
+  --wide-width:    1200px;
+}

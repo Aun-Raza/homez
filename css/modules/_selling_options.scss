@@ -1,0 +1,182 @@
+// ── Selling Option Split Section ─────────────────────
+.selling-section {
+  background: var(--color-base);
+  padding: var(--space-4) 0;
+}
+
+.selling-inner {
+  max-width: var(--wide-width);
+  margin: 0 auto;
+  padding: 0 var(--space-1);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: clamp(40px, 6vw, 100px);
+
+  @media (max-width: 768px) {
+    grid-template-columns: 1fr;
+  }
+}
+
+// Left column
+.selling-left {
+  h2 {
+    font-family: var(--font-primary);
+    font-size: clamp(1.6rem, 3vw, 2.4rem);
+    font-weight: 700;
+    color: var(--color-contrast);
+    line-height: 1.2;
+    margin-bottom: 18px;
+  }
+
+  p {
+    font-size: var(--font-size-sm);
+    color: var(--color-text-muted);
+    line-height: 1.7;
+    margin-bottom: 28px;
+    max-width: 340px;
+  }
+}
+
+.selling-checklist {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-bottom: 36px;
+
+  li {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: var(--font-size-sm);
+    font-weight: 500;
+    color: var(--color-contrast);
+  }
+}
+
+.check-icon {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--color-contrast);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.selling-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 13px 28px;
+  border-radius: 8px;
+  background: transparent;
+  border: 1.5px solid var(--color-border);
+  color: var(--color-contrast);
+  font-family: var(--font-primary);
+  font-size: var(--font-size-sm);
+  font-weight: 500;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    border-color 0.2s,
+    box-shadow 0.2s;
+
+  &:hover {
+    border-color: var(--color-contrast);
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+  }
+}
+
+// Right column — overlapping images
+.selling-right {
+  position: relative;
+  height: 460px;
+
+  @media (max-width: 768px) {
+    height: 340px;
+  }
+}
+
+.selling-img-main {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 72%;
+  height: 100%;
+  border-radius: 16px;
+  object-fit: cover;
+  object-position: center top;
+}
+
+.selling-img-overlay {
+  position: absolute;
+  bottom: 60px;
+  left: 0;
+  width: 48%;
+  height: 62%;
+  border-radius: 16px;
+  object-fit: cover;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.15);
+}
+
+// Floating agents card
+.selling-agents-card {
+  position: absolute;
+  bottom: 0;
+  left: 32%;
+  background: var(--color-base);
+  border-radius: 14px;
+  padding: 16px 20px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.12);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  z-index: 5;
+  min-width: 210px;
+}
+
+.selling-agents-label {
+  font-size: var(--font-size-sm);
+  font-weight: 600;
+  color: var(--color-contrast);
+}
+
+.selling-avatars {
+  display: flex;
+  align-items: center;
+}
+
+.selling-avatar {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 2.5px solid var(--color-base);
+  object-fit: cover;
+  margin-left: -10px;
+  background: #ddd;
+  flex-shrink: 0;
+  display: block;
+
+  &:first-child {
+    margin-left: 0;
+  }
+}
+
+.selling-avatar-more {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 2.5px solid var(--color-base);
+  background: var(--color-contrast);
+  color: #fff;
+  font-size: 16px;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-left: -10px;
+  flex-shrink: 0;
+}

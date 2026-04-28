@@ -1,11 +1,17 @@
 // ── PARTIALS ────────────────────────────────────────────
 
-@use 'modules/variables';
+@use 'base/variables';
+@use 'base/utility_classes';
 @use 'modules/navbar';
 @use 'modules/hero';
- 
+@use 'modules/explore_types';
+@use 'modules/help';
+@use 'modules/featured_listings';
+@use 'modules/properties_by_cities';
+@use 'modules/selling_options';
+
 // ── GLOBAL RESET ────────────────────────────────────────
- 
+
 *,
 *::before,
 *::after {
@@ -13,9 +19,8 @@
   margin: 0;
   padding: 0;
 }
- 
+
 body {
   font-family: var(--font-primary);
   background: var(--color--contrast);
 }
- 

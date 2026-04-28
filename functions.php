@@ -8,6 +8,7 @@ function add_real_estate_features() {
 add_action("after_setup_theme", "add_real_estate_features");
 
 function add_real_estate_files() {
+  wp_enqueue_script("real_estate-js", get_theme_file_uri("/build/index.js"), [], "1.0", true);
   wp_enqueue_style(
     'real-estate-font-poppins',
     get_theme_file_uri('assets/fonts/poppins/poppins.css'),

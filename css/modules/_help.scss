@@ -1,0 +1,122 @@
+// ── See How Realtor Can Help ──────────────────────────
+.help-section {
+  background: var(--color-base);
+  padding: var(--space-3) 0;
+}
+
+.help-inner {
+  max-width: var(--wide-width);
+  margin: 0 auto;
+  padding: 0 var(--space-1);
+}
+
+.help-header {
+  text-align: center;
+  margin-bottom: var(--space-2);
+
+  h2 {
+    font-family: var(--font-primary);
+    font-size: var(--font-size-xl);
+    font-weight: 700;
+    color: var(--color-contrast);
+    margin-bottom: 10px;
+  }
+
+  p {
+    font-size: var(--font-size-sm);
+    color: var(--color-text-muted);
+  }
+}
+
+.help-cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 28px;
+
+  @media (max-width: 768px) {
+    grid-template-columns: 1fr;
+    max-width: 360px;
+    margin: 0 auto;
+  }
+}
+
+.help-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 48px 36px 40px;
+  border-radius: 16px;
+  background: transparent;
+  transition: box-shadow 0.22s;
+
+  &.featured {
+    background: #f7f7f7;
+    box-shadow: 0 4px 32px rgba(0, 0, 0, 0.07);
+  }
+
+  h3 {
+    font-family: var(--font-primary);
+    font-size: var(--font-size-md);
+    font-weight: 700;
+    color: var(--color-contrast);
+    margin-bottom: 14px;
+  }
+
+  p {
+    font-size: var(--font-size-sm);
+    color: var(--color-text-muted);
+    line-height: 1.65;
+    margin-bottom: 32px;
+    max-width: 260px;
+  }
+}
+
+.help-card-icon {
+  width: 140px;
+  height: 120px;
+  margin-bottom: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.help-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 13px 28px;
+  border-radius: 8px;
+  font-family: var(--font-primary);
+  font-size: var(--font-size-sm);
+  font-weight: 500;
+  cursor: pointer;
+  text-decoration: none;
+  transition:
+    background 0.2s,
+    color 0.2s,
+    border-color 0.2s,
+    box-shadow 0.2s;
+
+  &.outlined {
+    background: transparent;
+    border: 1.5px solid var(--color-border);
+    color: var(--color-contrast);
+
+    &:hover {
+      border-color: var(--color-contrast);
+      box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+    }
+  }
+
+  &.filled {
+    background: var(--color-contrast);
+    border: 1.5px solid var(--color-contrast);
+    color: #fff;
+
+    &:hover {
+      background: #1e2640;
+      border-color: #1e2640;
+    }
+  }
+}

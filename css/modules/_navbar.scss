@@ -6,17 +6,33 @@
 //  Sizes    → --wp--preset--font-size--{slug}
 
 nav {
-  position: absolute;
+  position: sticky;
   top: 0;
   left: 0;
   right: 0;
   z-index: 10;
   display: flex;
   align-items: center;
-  background: rgba(18, 22, 34, 0.92); // nav-bg with opacity — CSS variables can't be used inside rgba()
+  background: rgba(
+    18,
+    22,
+    34,
+    0.92
+  ); // nav-bg with opacity — CSS variables can't be used inside rgba()
   backdrop-filter: blur(8px);
   padding: 0 32px;
   height: 62px;
+
+  // Push nav below WP admin bar when logged in
+  .admin-bar & {
+    top: 32px;
+  }
+
+  @media screen and (max-width: 782px) {
+    .admin-bar & {
+      top: 46px; // admin bar is taller on mobile
+    }
+  }
 }
 
 // Logo
@@ -65,7 +81,9 @@ nav {
     font-weight: 400;
     padding: 8px 12px;
     border-radius: 6px;
-    transition: color 0.2s, background 0.2s;
+    transition:
+      color 0.2s,
+      background 0.2s;
     white-space: nowrap;
 
     &:hover {
@@ -73,7 +91,9 @@ nav {
       background: rgba(255, 255, 255, 0.07);
     }
 
-    svg { opacity: 0.6; }
+    svg {
+      opacity: 0.6;
+    }
   }
 }
 
@@ -105,7 +125,9 @@ nav {
   cursor: pointer;
   padding: 8px 12px;
   border-radius: 6px;
-  transition: color 0.2s, background 0.2s;
+  transition:
+    color 0.2s,
+    background 0.2s;
   white-space: nowrap;
   text-decoration: none;
 
@@ -128,7 +150,9 @@ nav {
   font-size: var(--font-size-sm);
   font-weight: 500;
   cursor: pointer;
-  transition: background 0.2s, border-color 0.2s;
+  transition:
+    background 0.2s,
+    border-color 0.2s;
   white-space: nowrap;
 
   &:hover {

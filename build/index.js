@@ -10,7 +10,269 @@
 
 __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var _css_style_scss__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ../css/style.scss */ "./css/style.scss");
+/* harmony import */ var _modules_PropertiesByCities__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./modules/PropertiesByCities */ "./src/modules/PropertiesByCities.js");
+/* harmony import */ var _modules_SearchProperties__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./modules/SearchProperties */ "./src/modules/SearchProperties.js");
+/* harmony import */ var _modules_FeaturedListing__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ./modules/FeaturedListing */ "./src/modules/FeaturedListing.js");
+/* harmony import */ var _modules_PropertyType__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ./modules/PropertyType */ "./src/modules/PropertyType.js");
 
+
+// Our modules / classes
+
+
+
+
+new _modules_PropertiesByCities__WEBPACK_IMPORTED_MODULE_1__["default"]();
+new _modules_SearchProperties__WEBPACK_IMPORTED_MODULE_2__["default"]();
+new _modules_FeaturedListing__WEBPACK_IMPORTED_MODULE_3__["default"]();
+new _modules_PropertyType__WEBPACK_IMPORTED_MODULE_4__["default"]();
+
+/***/ },
+
+/***/ "./src/modules/FeaturedListing.js"
+/*!****************************************!*\
+  !*** ./src/modules/FeaturedListing.js ***!
+  \****************************************/
+(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__)
+/* harmony export */ });
+class FeaturedListing {
+  constructor() {
+    this.track = document.getElementById('listingsTrack');
+    this.dotsWrap = document.getElementById('listingsDots');
+    this.cards = Array.from(this.track.querySelectorAll('.listing-card'));
+    this.gap = 24;
+    this.currentPage = 0;
+    this.visibleCount = this.getVisible();
+    let startX = 0;
+    this.track.addEventListener('touchstart', e => {
+      startX = e.touches[0].clientX;
+    }, {
+      passive: true
+    });
+    this.track.addEventListener('touchend', e => {
+      const diff = startX - e.changedTouches[0].clientX;
+      if (Math.abs(diff) > 40) this.goTo(this.currentPage + (diff > 0 ? 1 : -1));
+    });
+    window.addEventListener('resize', () => this.init());
+    this.init();
+  }
+  getVisible() {
+    const w = window.innerWidth;
+    if (w < 600) return 1;
+    if (w < 900) return 2;
+    return 3;
+  }
+  buildDots() {
+    this.dotsWrap.innerHTML = '';
+    const pages = Math.ceil(this.cards.length / this.visibleCount);
+    for (let i = 0; i < pages; i++) {
+      const d = document.createElement('button');
+      d.className = 'dot' + (i === this.currentPage ? ' active' : '');
+      d.setAttribute('aria-label', 'Page ' + (i + 1));
+      d.addEventListener('click', () => this.goTo(i));
+      this.dotsWrap.appendChild(d);
+    }
+  }
+  goTo(page) {
+    const pages = Math.ceil(this.cards.length / this.visibleCount);
+    this.currentPage = Math.max(0, Math.min(page, pages - 1));
+    const cardWidth = (this.track.parentElement.offsetWidth - this.gap * (this.visibleCount - 1)) / this.visibleCount;
+    this.track.style.transform = 'translateX(-' + this.currentPage * this.visibleCount * (cardWidth + this.gap) + 'px)';
+    this.dotsWrap.querySelectorAll('.dot').forEach((d, i) => {
+      d.classList.toggle('active', i === this.currentPage);
+    });
+  }
+  init() {
+    this.visibleCount = this.getVisible();
+    const cardWidth = (this.track.parentElement.offsetWidth - this.gap * (this.visibleCount - 1)) / this.visibleCount;
+    this.cards.forEach(c => {
+      c.style.flex = '0 0 ' + cardWidth + 'px';
+    });
+    this.buildDots();
+    this.goTo(this.currentPage);
+  }
+}
+/* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (FeaturedListing);
+
+/***/ },
+
+/***/ "./src/modules/PropertiesByCities.js"
+/*!*******************************************!*\
+  !*** ./src/modules/PropertiesByCities.js ***!
+  \*******************************************/
+(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__)
+/* harmony export */ });
+class PropertiesByCities {
+  constructor() {
+    this.track = document.getElementById('citiesTrack');
+    this.prevBtn = document.getElementById('citiesPrev');
+    this.nextBtn = document.getElementById('citiesNext');
+    this.cards = Array.from(this.track.querySelectorAll('.city-card'));
+    this.gap = 20;
+    this.currentPage = 0;
+    this.visibleCount = this.getVisible();
+    this.prevBtn.addEventListener('click', () => this.goTo(this.currentPage - 1));
+    this.nextBtn.addEventListener('click', () => this.goTo(this.currentPage + 1));
+    let startX = 0;
+    this.track.addEventListener('touchstart', e => {
+      startX = e.touches[0].clientX;
+    }, {
+      passive: true
+    });
+    this.track.addEventListener('touchend', e => {
+      const diff = startX - e.changedTouches[0].clientX;
+      if (Math.abs(diff) > 40) this.goTo(this.currentPage + (diff > 0 ? 1 : -1));
+    });
+    window.addEventListener('resize', () => this.init());
+    this.init();
+  }
+  getVisible() {
+    const w = window.innerWidth;
+    if (w < 600) return 1;
+    if (w < 900) return 2;
+    if (w < 1100) return 3;
+    return 4;
+  }
+  updateArrows(pages) {
+    this.prevBtn.classList.toggle('disabled', this.currentPage === 0);
+    this.nextBtn.classList.toggle('disabled', this.currentPage >= pages - 1);
+  }
+  goTo(page) {
+    const pages = Math.ceil(this.cards.length / this.visibleCount);
+    this.currentPage = Math.max(0, Math.min(page, pages - 1));
+    const cardWidth = (this.track.parentElement.offsetWidth - this.gap * (this.visibleCount - 1)) / this.visibleCount;
+    this.track.style.transform = 'translateX(-' + this.currentPage * this.visibleCount * (cardWidth + this.gap) + 'px)';
+    this.updateArrows(pages);
+  }
+  init() {
+    this.visibleCount = this.getVisible();
+    const cardWidth = (this.track.parentElement.offsetWidth - this.gap * (this.visibleCount - 1)) / this.visibleCount;
+    this.cards.forEach(c => {
+      c.style.flex = '0 0 ' + cardWidth + 'px';
+    });
+    this.goTo(this.currentPage);
+  }
+}
+/* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (PropertiesByCities);
+
+/***/ },
+
+/***/ "./src/modules/PropertyType.js"
+/*!*************************************!*\
+  !*** ./src/modules/PropertyType.js ***!
+  \*************************************/
+(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__)
+/* harmony export */ });
+class PropertyType {
+  constructor() {
+    this.track = document.getElementById('typesTrack');
+    this.dotsWrap = document.getElementById('typesDots');
+    this.cards = Array.from(this.track.querySelectorAll('.type-card'));
+    this.gap = 20;
+    this.currentPage = 0;
+    this.visibleCount = this.getVisibleCount();
+    this.cards.forEach(card => {
+      card.addEventListener('click', () => {
+        this.cards.forEach(c => c.classList.remove('active'));
+        card.classList.add('active');
+      });
+    });
+    let startX = 0;
+    this.track.addEventListener('touchstart', e => {
+      startX = e.touches[0].clientX;
+    }, {
+      passive: true
+    });
+    this.track.addEventListener('touchend', e => {
+      const diff = startX - e.changedTouches[0].clientX;
+      if (Math.abs(diff) > 40) this.goTo(this.currentPage + (diff > 0 ? 1 : -1));
+    });
+    window.addEventListener('resize', () => this.setCardWidths());
+    this.setCardWidths();
+  }
+  getVisibleCount() {
+    const w = window.innerWidth;
+    if (w < 480) return 2;
+    if (w < 720) return 3;
+    if (w < 960) return 4;
+    if (w < 1100) return 5;
+    return 6;
+  }
+  buildDots() {
+    this.dotsWrap.innerHTML = '';
+    const pages = Math.ceil(this.cards.length / this.visibleCount);
+    for (let i = 0; i < pages; i++) {
+      const d = document.createElement('button');
+      d.className = 'dot' + (i === this.currentPage ? ' active' : '');
+      d.setAttribute('aria-label', 'Page ' + (i + 1));
+      d.addEventListener('click', () => this.goTo(i));
+      this.dotsWrap.appendChild(d);
+    }
+  }
+  goTo(page) {
+    const pages = Math.ceil(this.cards.length / this.visibleCount);
+    this.currentPage = Math.max(0, Math.min(page, pages - 1));
+    const cardWidth = (this.track.parentElement.offsetWidth - this.gap * (this.visibleCount - 1)) / this.visibleCount;
+    const offset = this.currentPage * this.visibleCount * (cardWidth + this.gap);
+    this.track.style.transform = 'translateX(-' + offset + 'px)';
+    this.dotsWrap.querySelectorAll('.dot').forEach((d, i) => {
+      d.classList.toggle('active', i === this.currentPage);
+    });
+  }
+  setCardWidths() {
+    this.visibleCount = this.getVisibleCount();
+    const cardWidth = (this.track.parentElement.offsetWidth - this.gap * (this.visibleCount - 1)) / this.visibleCount;
+    this.cards.forEach(c => {
+      c.style.flex = '0 0 ' + cardWidth + 'px';
+    });
+    this.buildDots();
+    this.goTo(this.currentPage);
+  }
+}
+/* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (PropertyType);
+
+/***/ },
+
+/***/ "./src/modules/SearchProperties.js"
+/*!*****************************************!*\
+  !*** ./src/modules/SearchProperties.js ***!
+  \*****************************************/
+(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__)
+/* harmony export */ });
+class SearchProperties {
+  constructor() {
+    this.searchTabs = Array.from(document.querySelectorAll('.search-tabs'));
+    this.init();
+  }
+  init() {
+    this.searchTabs.forEach(tabGroup => {
+      const tabs = Array.from(tabGroup.querySelectorAll('.tab'));
+      tabs.forEach(tab => {
+        tab.addEventListener('click', () => this.setTab(tabs, tab));
+      });
+    });
+  }
+  setTab(tabs, el) {
+    tabs.forEach(t => t.classList.remove('active'));
+    el.classList.add('active');
+  }
+}
+/* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (SearchProperties);
 
 /***/ },
 
@@ -91,6 +353,18 @@ __webpack_require__.r(__webpack_exports__);
 /******/ 				}
 /******/ 			}
 /******/ 			return result;
+/******/ 		};
+/******/ 	})();
+/******/ 	
+/******/ 	/* webpack/runtime/define property getters */
+/******/ 	(() => {
+/******/ 		// define getter functions for harmony exports
+/******/ 		__webpack_require__.d = (exports, definition) => {
+/******/ 			for(var key in definition) {
+/******/ 				if(__webpack_require__.o(definition, key) && !__webpack_require__.o(exports, key)) {
+/******/ 					Object.defineProperty(exports, key, { enumerable: true, get: definition[key] });
+/******/ 				}
+/******/ 			}
 /******/ 		};
 /******/ 	})();
 /******/ 	

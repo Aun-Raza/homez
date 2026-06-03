@@ -2,6 +2,9 @@ class PropertyType {
   constructor() {
     this.track = document.getElementById('typesTrack');
     this.dotsWrap = document.getElementById('typesDots');
+
+    if (!this.track || !this.dotsWrap) return;
+
     this.cards = Array.from(this.track.querySelectorAll('.type-card'));
     this.gap = 20;
     this.currentPage = 0;

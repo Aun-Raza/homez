@@ -49,19 +49,37 @@
   }
 }
 
-.listings-track-wrapper {
+.listings-wrapper {
   overflow: hidden;
   position: relative;
 }
 
-.listings-track {
+.listings-tracks {
   display: flex;
   gap: 24px;
   transition: transform 0.45s cubic-bezier(0.4, 0, 0.2, 1);
   will-change: transform;
 }
 
+.listings-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  margin-top: 12px;
+
+  @media (max-width: 900px) {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  @media (max-width: 600px) {
+    grid-template-columns: 1fr;
+  }
+}
+
 .listing-card {
+  display: block;
+  text-decoration: none;
+  color: inherit;
   flex: 0 0 calc((100% - 24px * 2) / 3);
   min-width: 0;
   background: var(--color-base);

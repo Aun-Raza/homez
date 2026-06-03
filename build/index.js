@@ -14,9 +14,11 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var _modules_SearchProperties__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./modules/SearchProperties */ "./src/modules/SearchProperties.js");
 /* harmony import */ var _modules_FeaturedListing__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ./modules/FeaturedListing */ "./src/modules/FeaturedListing.js");
 /* harmony import */ var _modules_PropertyType__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ./modules/PropertyType */ "./src/modules/PropertyType.js");
+/* harmony import */ var _modules_ReviewTestimony__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! ./modules/ReviewTestimony */ "./src/modules/ReviewTestimony.js");
 
 
 // Our modules / classes
+
 
 
 
@@ -25,6 +27,7 @@ new _modules_PropertiesByCities__WEBPACK_IMPORTED_MODULE_1__["default"]();
 new _modules_SearchProperties__WEBPACK_IMPORTED_MODULE_2__["default"]();
 new _modules_FeaturedListing__WEBPACK_IMPORTED_MODULE_3__["default"]();
 new _modules_PropertyType__WEBPACK_IMPORTED_MODULE_4__["default"]();
+new _modules_ReviewTestimony__WEBPACK_IMPORTED_MODULE_5__["default"]();
 
 /***/ },
 
@@ -42,6 +45,7 @@ class FeaturedListing {
   constructor() {
     this.track = document.getElementById('listingsTrack');
     this.dotsWrap = document.getElementById('listingsDots');
+    if (!this.track || !this.dotsWrap) return;
     this.cards = Array.from(this.track.querySelectorAll('.listing-card'));
     this.gap = 24;
     this.currentPage = 0;
@@ -114,6 +118,7 @@ class PropertiesByCities {
     this.track = document.getElementById('citiesTrack');
     this.prevBtn = document.getElementById('citiesPrev');
     this.nextBtn = document.getElementById('citiesNext');
+    if (!this.track || !this.prevBtn || !this.nextBtn) return;
     this.cards = Array.from(this.track.querySelectorAll('.city-card'));
     this.gap = 20;
     this.currentPage = 0;
@@ -178,6 +183,7 @@ class PropertyType {
   constructor() {
     this.track = document.getElementById('typesTrack');
     this.dotsWrap = document.getElementById('typesDots');
+    if (!this.track || !this.dotsWrap) return;
     this.cards = Array.from(this.track.querySelectorAll('.type-card'));
     this.gap = 20;
     this.currentPage = 0;
@@ -244,6 +250,79 @@ class PropertyType {
 
 /***/ },
 
+/***/ "./src/modules/ReviewTestimony.js"
+/*!****************************************!*\
+  !*** ./src/modules/ReviewTestimony.js ***!
+  \****************************************/
+(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__)
+/* harmony export */ });
+class ReviewTestimony {
+  constructor() {
+    this.track = document.getElementById('reviewsTrack');
+    this.dotsWrap = document.getElementById('reviewsDots');
+    if (!this.track || !this.dotsWrap) return;
+    this.cards = Array.from(this.track.querySelectorAll('.review-card'));
+    this.gap = 20;
+    this.currentPage = 0;
+    this.visibleCount = this.getVisible();
+    let startX = 0;
+    this.track.addEventListener('touchstart', e => {
+      startX = e.touches[0].clientX;
+    }, {
+      passive: true
+    });
+    this.track.addEventListener('touchend', e => {
+      const diff = startX - e.changedTouches[0].clientX;
+      if (Math.abs(diff) > 40) this.goTo(this.currentPage + (diff > 0 ? 1 : -1));
+    });
+    window.addEventListener('resize', () => this.init());
+    this.init();
+  }
+  getVisible() {
+    const w = window.innerWidth;
+    if (w < 600) return 1;
+    if (w < 900) return 2;
+    if (w < 1100) return 3;
+    return 4;
+  }
+  buildDots() {
+    this.dotsWrap.innerHTML = '';
+    const pages = Math.ceil(this.cards.length / this.visibleCount);
+    for (let i = 0; i < pages; i++) {
+      const d = document.createElement('button');
+      d.className = 'dot' + (i === this.currentPage ? ' active' : '');
+      d.setAttribute('aria-label', 'Page ' + (i + 1));
+      d.addEventListener('click', () => this.goTo(i));
+      this.dotsWrap.appendChild(d);
+    }
+  }
+  goTo(page) {
+    const pages = Math.ceil(this.cards.length / this.visibleCount);
+    this.currentPage = Math.max(0, Math.min(page, pages - 1));
+    const cardWidth = (this.track.parentElement.offsetWidth - this.gap * (this.visibleCount - 1)) / this.visibleCount;
+    this.track.style.transform = 'translateX(-' + this.currentPage * this.visibleCount * (cardWidth + this.gap) + 'px)';
+    this.dotsWrap.querySelectorAll('.dot').forEach((d, i) => {
+      d.classList.toggle('active', i === this.currentPage);
+    });
+  }
+  init() {
+    this.visibleCount = this.getVisible();
+    const cardWidth = (this.track.parentElement.offsetWidth - this.gap * (this.visibleCount - 1)) / this.visibleCount;
+    this.cards.forEach(c => {
+      c.style.flex = '0 0 ' + cardWidth + 'px';
+    });
+    this.buildDots();
+    this.goTo(this.currentPage);
+  }
+}
+/* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (ReviewTestimony);
+
+/***/ },
+
 /***/ "./src/modules/SearchProperties.js"
 /*!*****************************************!*\
   !*** ./src/modules/SearchProperties.js ***!
@@ -257,19 +336,59 @@ __webpack_require__.r(__webpack_exports__);
 class SearchProperties {
   constructor() {
     this.searchTabs = Array.from(document.querySelectorAll('.search-tabs'));
+    this.advancedBtn = document.querySelector('.advanced-btn');
+    this.overlay = document.getElementById('filtersOverlay');
     this.init();
   }
   init() {
+    // Tabs
     this.searchTabs.forEach(tabGroup => {
       const tabs = Array.from(tabGroup.querySelectorAll('.tab'));
       tabs.forEach(tab => {
         tab.addEventListener('click', () => this.setTab(tabs, tab));
       });
     });
+
+    // Advanced filters modal
+    if (this.advancedBtn && this.overlay) {
+      this.modal = this.overlay.querySelector('.filters-modal');
+      this.closeBtn = this.overlay.querySelector('.filters-close');
+      this.resetBtn = this.overlay.querySelector('.filters-btn-reset');
+      this.advancedBtn.addEventListener('click', () => this.openFilters());
+      this.closeBtn.addEventListener('click', () => this.closeFilters());
+      this.resetBtn.addEventListener('click', () => this.resetFilters());
+
+      // Click outside the modal closes it
+      this.overlay.addEventListener('click', e => {
+        if (e.target === this.overlay) this.closeFilters();
+      });
+
+      // Esc closes it
+      document.addEventListener('keydown', e => {
+        if (e.key === 'Escape') this.closeFilters();
+      });
+    }
   }
   setTab(tabs, el) {
     tabs.forEach(t => t.classList.remove('active'));
     el.classList.add('active');
+    const input = document.getElementById('propertyStatusInput');
+    if (input) {
+      input.value = el.dataset.value;
+    }
+  }
+  openFilters() {
+    this.overlay.classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+  closeFilters() {
+    this.overlay.classList.remove('open');
+    document.body.style.overflow = '';
+  }
+  resetFilters() {
+    this.overlay.querySelectorAll('select').forEach(s => {
+      s.selectedIndex = 0;
+    });
   }
 }
 /* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (SearchProperties);

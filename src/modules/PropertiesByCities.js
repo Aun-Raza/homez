@@ -3,6 +3,9 @@ class PropertiesByCities {
     this.track = document.getElementById('citiesTrack');
     this.prevBtn = document.getElementById('citiesPrev');
     this.nextBtn = document.getElementById('citiesNext');
+
+    if (!this.track || !this.prevBtn || !this.nextBtn) return;
+
     this.cards = Array.from(this.track.querySelectorAll('.city-card'));
     this.gap = 20;
     this.currentPage = 0;

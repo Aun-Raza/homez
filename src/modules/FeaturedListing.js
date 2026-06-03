@@ -2,6 +2,9 @@ class FeaturedListing {
   constructor() {
     this.track = document.getElementById('listingsTrack');
     this.dotsWrap = document.getElementById('listingsDots');
+
+    if (!this.track || !this.dotsWrap) return;
+
     this.cards = Array.from(this.track.querySelectorAll('.listing-card'));
     this.gap = 24;
     this.currentPage = 0;

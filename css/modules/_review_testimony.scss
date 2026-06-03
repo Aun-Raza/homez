@@ -1,0 +1,112 @@
+// ── Testimonials ─────────────────────────────────────
+.reviews-section {
+  background: #fdf3f0;
+  padding: var(--space-3) 0;
+}
+
+.reviews-inner {
+  max-width: var(--wide-width);
+  margin: 0 auto;
+  padding: 0 var(--space-1);
+}
+
+.reviews-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  margin-bottom: var(--space-2);
+
+  &-left {
+    h2 {
+      font-family: var(--font-primary);
+      font-size: var(--font-size-lg);
+      font-weight: 700;
+      color: var(--color-contrast);
+      margin-bottom: 6px;
+    }
+
+    p {
+      font-size: var(--font-size-sm);
+      color: var(--color-text-muted);
+    }
+  }
+}
+
+.reviews-dots {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 6px;
+
+  // Reuses shared .dot and .dot.active styles
+}
+
+.reviews-track-wrapper {
+  overflow: hidden;
+}
+
+.reviews-track {
+  display: flex;
+  gap: 20px;
+  transition: transform 0.45s cubic-bezier(0.4, 0, 0.2, 1);
+  will-change: transform;
+}
+
+.review-card {
+  flex: 0 0 calc((100% - 20px * 3) / 4);
+  min-width: 0;
+  background: var(--color-base);
+  border-radius: 14px;
+  padding: 28px 24px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.05);
+}
+
+.review-title {
+  font-size: var(--font-size-sm);
+  font-weight: 700;
+  color: var(--color-contrast);
+}
+
+.review-body {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-muted);
+  line-height: 1.65;
+  flex: 1;
+}
+
+.review-stars {
+  display: flex;
+  gap: 3px;
+}
+
+.review-author {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding-top: 14px;
+  border-top: 1px solid var(--color-border-light);
+}
+
+.review-avatar {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
+.review-author-name {
+  font-size: var(--font-size-sm);
+  font-weight: 600;
+  color: var(--color-contrast);
+  line-height: 1.2;
+}
+
+.review-author-role {
+  font-size: var(--font-size-xs);
+  color: var(--color-text-muted);
+  font-weight: 400;
+}

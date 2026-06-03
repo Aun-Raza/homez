@@ -4,14 +4,147 @@
   "settings": {
     "color": {
       "custom": false,
-      "customGradient": false
+      "customGradient": false,
+      "duotone": [],
+      "defaultPalette": false,
+      "defaultGradients": false,
+      "palette": [
+        { "slug": "base", "color": "#ffffff", "name": "Base" },
+        { "slug": "contrast", "color": "#0a0f1a", "name": "Contrast" },
+        { "slug": "primary", "color": "#f05a28", "name": "Primary" },
+        { "slug": "primary-dark", "color": "#d94e20", "name": "Primary Dark" },
+        { "slug": "nav-bg", "color": "#121622", "name": "Nav Background" },
+        { "slug": "text-dark", "color": "#333333", "name": "Text Dark" },
+        { "slug": "text-muted", "color": "#888888", "name": "Text Muted" },
+        { "slug": "border-light", "color": "#f0f0f0", "name": "Border Light" },
+        { "slug": "border", "color": "#e5e5e5", "name": "Border" }
+      ]
     },
     "typography": {
       "customFontSize": false,
-      "dropCap": false
+      "dropCap": false,
+      "defaultFontSizes": false,
+      "fontFamilies": [
+        {
+          "slug": "primary",
+          "name": "Poppins",
+          "fontFamily": "'Poppins', sans-serif",
+          "fontFace": [
+            {
+              "fontFamily": "Poppins",
+              "fontWeight": "400",
+              "fontStyle": "normal",
+              "fontStretch": "normal",
+              "src": [
+                "file:./assets/fonts/poppins/poppins-regular-webfont.woff2"
+              ]
+            },
+            {
+              "fontFamily": "Poppins",
+              "fontWeight": "500",
+              "fontStyle": "normal",
+              "fontStretch": "normal",
+              "src": [
+                "file:./assets/fonts/poppins/poppins-medium-webfont.woff2"
+              ]
+            },
+            {
+              "fontFamily": "Poppins",
+              "fontWeight": "700",
+              "fontStyle": "normal",
+              "fontStretch": "normal",
+              "src": ["file:./assets/fonts/poppins/poppins-bold-webfont.woff2"]
+            }
+          ]
+        },
+        {
+          "slug": "display",
+          "name": "Playfair Display",
+          "fontFamily": "'Playfair Display', serif",
+          "fontFace": [
+            {
+              "fontFamily": "Playfair Display",
+              "fontWeight": "700",
+              "fontStyle": "normal",
+              "fontStretch": "normal",
+              "src": [
+                "file:./assets/fonts/playfair-display/PlayfairDisplay-Bold.ttf"
+              ]
+            }
+          ]
+        }
+      ],
+      "fontSizes": [
+        { "slug": "xs", "name": "XS", "size": "0.75rem" },
+        { "slug": "sm", "name": "SM", "size": "0.875rem" },
+        { "slug": "md", "name": "MD", "size": "1.125rem" },
+        { "slug": "lg", "name": "LG", "size": "1.75rem" },
+        { "slug": "xl", "name": "XL", "size": "2.25rem" },
+        {
+          "slug": "hero",
+          "name": "Hero",
+          "size": "clamp(2.625rem, 5vw, 4.25rem)"
+        }
+      ]
     },
     "spacing": {
-      "customSpacingSize": false
+      "customSpacingSize": false,
+      "spacingScale": { "steps": 0 },
+      "spacingSizes": [
+        { "slug": "1", "name": "Space 1", "size": "clamp(1.5rem, 5vw, 2rem)" },
+        {
+          "slug": "2",
+          "name": "Space 2",
+          "size": "clamp(1.8rem, 1.8rem + ((1vw - 0.48rem) * 2.885), 3rem)"
+        },
+        {
+          "slug": "3",
+          "name": "Space 3",
+          "size": "clamp(2.5rem, 8vw, 4.5rem)"
+        },
+        { "slug": "4", "name": "Space 4", "size": "clamp(3.75rem, 10vw, 7rem)" }
+      ]
+    },
+    "layout": {
+      "contentSize": "800px",
+      "wideSize": "1200px"
+    }
+  },
+  "styles": {
+    "color": {
+      "text": "#333333"
+    },
+    "typography": {
+      "fontFamily": "'Poppins', sans-serif",
+      "fontSize": "1.125rem",
+      "lineHeight": "1.6"
+    },
+    "spacing": {
+      "blockGap": "1.5rem"
+    },
+    "blocks": {
+      "core/paragraph": {
+        "spacing": {
+          "margin": {
+            "top": "0",
+            "bottom": "1.5rem"
+          }
+        }
+      },
+      "core/heading": {
+        "spacing": {
+          "margin": {
+            "top": "2rem",
+            "bottom": "1rem"
+          }
+        }
+      },
+      "core/post-content": {
+        "layout": {
+          "type": "constrained",
+          "contentSize": "800px"
+        }
+      }
     }
   }
 }

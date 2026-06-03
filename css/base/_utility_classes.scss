@@ -2,4 +2,8 @@
   max-width: var(--wide-width);
   margin-inline: auto auto;
   margin-block: var(--space-1);
+
+  &--narrow {
+    max-width: var(--content-width);
+  }
 }

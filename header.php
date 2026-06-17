@@ -22,7 +22,7 @@
       <li><a href="<?php echo esc_url(site_url('/')); ?>">Home
         <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
       </a></li>
-      <li><a href="<?php echo esc_url(site_url('/properties')); ?>">Listings
+      <li><a href="<?php echo esc_url(site_url('/listings')); ?>">Listings
         <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
       </a></li>
       <li><a href="#">Members

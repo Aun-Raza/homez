@@ -26,3 +26,19 @@ function add_real_estate_files() {
 }
 
 add_action("wp_enqueue_scripts", "add_real_estate_files");
+
+function homez_status_badge($status) {
+  $map = [
+    'for_sale' => ['badge-status',  'For Sale'],
+    'for_rent' => ['badge-rent',    'For Rent'],
+    'for_sale_and_rent' => ['badge-status',  'For Sale & Rent'],
+    'sold' => ['badge-sold',    'Sold'],
+    'pending' => ['badge-pending', 'Pending'],
+  ];
+  return isset($map[$status]) ? $map[$status] : ['badge-type', ucfirst($status)];
+}
+
+function homez_field($name, $fallback = '—') {
+  $v = get_field( $name );
+  return $v !== '' && $v !== null ? $v : $fallback;
+}

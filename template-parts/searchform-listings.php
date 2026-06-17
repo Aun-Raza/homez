@@ -6,7 +6,7 @@
     <div class="tab <?php echo $activeStatus === 'for_rent' ? 'active' : ''; ?>" data-value="for_rent">For Rent</div>
   </div>
 
-  <form role="search" method="get" action="<?php echo get_post_type_archive_link('property'); ?>" id="propertySearchForm">
+  <form role="search" method="get" action="<?php echo get_post_type_archive_link('listing'); ?>" id="propertySearchForm">
     <input type="hidden" name="property_status" id="propertyStatusInput" value="<?php echo isset($_GET['property_status']) ? esc_attr($_GET['property_status']) : ''; ?>" />
 
     <div class="search-bar">

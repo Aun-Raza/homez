@@ -1,12 +1,20 @@
 <?php get_header(); ?>
 
 <div class="container">
+  <!-- Breadcrumb -->
+  <div class="breadcrumb" aria-label="Breadcrumb">
+    <a href="<?php echo site_url("/"); ?>">Home</a>
+    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+    <a href="<?php echo site_url("/listings"); ?>">Listings</a>
+    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+  </div>
+
   <?php get_template_part("template-parts/searchform", "listings"); ?>
   <div class="listings-wrapper">
     <div class="listings-grid">
     <?php  
     $args = [
-      "post_type" => "property",
+      "post_type" => "listing",
       "posts_per_page" => -1,
     ];
 

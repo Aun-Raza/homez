@@ -15,9 +15,11 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var _modules_FeaturedListing__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ./modules/FeaturedListing */ "./src/modules/FeaturedListing.js");
 /* harmony import */ var _modules_PropertyType__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ./modules/PropertyType */ "./src/modules/PropertyType.js");
 /* harmony import */ var _modules_ReviewTestimony__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! ./modules/ReviewTestimony */ "./src/modules/ReviewTestimony.js");
+/* harmony import */ var _modules_PropertyGallery__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! ./modules/PropertyGallery */ "./src/modules/PropertyGallery.js");
 
 
 // Our modules / classes
+
 
 
 
@@ -28,6 +30,7 @@ new _modules_SearchProperties__WEBPACK_IMPORTED_MODULE_2__["default"]();
 new _modules_FeaturedListing__WEBPACK_IMPORTED_MODULE_3__["default"]();
 new _modules_PropertyType__WEBPACK_IMPORTED_MODULE_4__["default"]();
 new _modules_ReviewTestimony__WEBPACK_IMPORTED_MODULE_5__["default"]();
+new _modules_PropertyGallery__WEBPACK_IMPORTED_MODULE_6__["default"]();
 
 /***/ },
 
@@ -166,6 +169,74 @@ class PropertiesByCities {
   }
 }
 /* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (PropertiesByCities);
+
+/***/ },
+
+/***/ "./src/modules/PropertyGallery.js"
+/*!****************************************!*\
+  !*** ./src/modules/PropertyGallery.js ***!
+  \****************************************/
+(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__)
+/* harmony export */ });
+class PropertyGallery {
+  constructor() {
+    this.lightbox = document.getElementById('lightbox');
+    if (!this.lightbox) return;
+
+    // Full image list passed from PHP (falls back to the visible <img> srcs)
+    this.images = Array.isArray(window.HOMEZ_GALLERY) && window.HOMEZ_GALLERY.length ? window.HOMEZ_GALLERY : Array.from(document.querySelectorAll('.gallery-item img')).map(img => img.src);
+    this.img = document.getElementById('lightboxImg');
+    this.countEl = document.getElementById('lightboxCount');
+    this.closeBtn = this.lightbox.querySelector('.lightbox-close');
+    this.prevBtn = this.lightbox.querySelector('.lightbox-prev');
+    this.nextBtn = this.lightbox.querySelector('.lightbox-next');
+    this.index = 0;
+    this.init();
+  }
+  init() {
+    document.querySelectorAll('.gallery-item').forEach(item => {
+      item.addEventListener('click', () => {
+        const i = parseInt(item.getAttribute('data-index'), 10) || 0;
+        this.open(i);
+      });
+    });
+    this.closeBtn.addEventListener('click', () => this.close());
+    this.prevBtn.addEventListener('click', () => this.step(-1));
+    this.nextBtn.addEventListener('click', () => this.step(1));
+    this.lightbox.addEventListener('click', e => {
+      if (e.target === this.lightbox) this.close();
+    });
+    document.addEventListener('keydown', e => {
+      if (!this.lightbox.classList.contains('open')) return;
+      if (e.key === 'Escape') this.close();
+      if (e.key === 'ArrowLeft') this.step(-1);
+      if (e.key === 'ArrowRight') this.step(1);
+    });
+  }
+  open(i) {
+    this.index = i;
+    this.render();
+    this.lightbox.classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+  close() {
+    this.lightbox.classList.remove('open');
+    document.body.style.overflow = '';
+  }
+  step(dir) {
+    this.index = (this.index + dir + this.images.length) % this.images.length;
+    this.render();
+  }
+  render() {
+    this.img.src = this.images[this.index];
+    this.countEl.textContent = this.index + 1 + ' / ' + this.images.length;
+  }
+}
+/* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (PropertyGallery);
 
 /***/ },
 

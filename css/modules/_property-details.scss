@@ -165,11 +165,13 @@
 }
 
 // Content grid
-.content {
-  display: grid;
-  grid-template-columns: 1fr 360px;
-  gap: var(--space-2);
-  align-items: start;
+.listing-detail {
+  .content {
+    display: grid;
+    grid-template-columns: 1fr 360px;
+    gap: var(--space-2);
+    align-items: start;
+  }
 }
 
 .card {

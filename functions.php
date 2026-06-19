@@ -27,18 +27,18 @@ function add_real_estate_files() {
 
 add_action("wp_enqueue_scripts", "add_real_estate_files");
 
-function homez_status_badge($status) {
-  $map = [
-    'for_sale' => ['badge-status',  'For Sale'],
-    'for_rent' => ['badge-rent',    'For Rent'],
-    'for_sale_and_rent' => ['badge-status',  'For Sale & Rent'],
-    'sold' => ['badge-sold',    'Sold'],
-    'pending' => ['badge-pending', 'Pending'],
-  ];
-  return isset($map[$status]) ? $map[$status] : ['badge-type', ucfirst($status)];
-}
-
-function homez_field($name, $fallback = '—') {
-  $v = get_field( $name );
-  return $v !== '' && $v !== null ? $v : $fallback;
-}
+function pageBanner($title, $text, $nav_list) { ?>
+  <div class="page-banner">
+  <div class="page-banner-inner">
+    <div class="breadcrumb" aria-label="Breadcrumb">
+      <a href="/">Home</a>
+      <?php foreach ($nav_list as $item) { ?>
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+        <a href="<?php echo $item["url"]; ?>"><?php echo $item["name"]; ?></a>
+      <?php } ?>
+    </div>
+    <h1><?php echo $title; ?></h1>
+    <p><?php echo $text; ?></p>
+  </div>
+</div>
+<?php } ?>

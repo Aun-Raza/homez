@@ -17,9 +17,11 @@
 @use 'modules/review_testimony';
 @use 'modules/blog_list';
 
-// ── PROPERTY DETAIL ────────────────────────────────────────
+// ── Pages ────────────────────────────────────────
 
 @use 'modules/property-details';
+@use 'modules/agents';
+@use 'modules/agent';
 
 // ── GLOBAL RESET ────────────────────────────────────────
 

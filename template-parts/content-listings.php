@@ -14,7 +14,7 @@ if ($status_field != "for_sale_and_rend" && $status_field != "for_sale") {
 <a href="<?php the_permalink(); ?>" class="listing-card">
   <div class="listing-img-wrap">
     <img src="<?php the_post_thumbnail("medium_large"); ?>" />
-    <?php if (!is_post_type_archive("listing")) { ?>
+    <?php if (is_page("")) { ?>
       <span class="listing-badge">Featured</span>
     <?php } ?>
     <!-- Top pill -->

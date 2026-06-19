@@ -34,28 +34,30 @@ $gallery_img_8 = get_field('gallery_image_8');
 $gallery_img_9 = get_field('gallery_image_9');
 $gallery_img_10 = get_field('gallery_image_10');
 
+
+
+$location_string = "$address, $city, $province_state $postal_code";
+
+pageBanner(
+  $property_title,
+  $address,
+  [
+    [ "name" => "Listings", "url" => site_url("/listings")],
+    [ "name" => $address, "url" => get_the_permalink()]
+  ]
+);
+
 ?>
 
-<div class="single-page">
-
-  <!-- Breadcrumb -->
-  <div class="breadcrumb" aria-label="Breadcrumb">
-    <a href="<?php echo site_url("/"); ?>">Home</a>
-    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
-    <a href="<?php echo site_url("/listings"); ?>">Listings</a>
-    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
-    <span><?php echo $address; ?></span>
-  </div>
-
+<div class="single-page listing-detail">
   <!-- Title row -->
   <div class="title-row">
     <div class="title-left">
-      <h1><?php echo $property_title; ?></h1>
       <div class="title-address">
         <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
           <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/>
         </svg>
-        <?php echo "$address, $city, $province_state $postal_code"; ?>
+        <?php echo $location_string; ?>
       </div>
       <div class="title-tags">
         <span class="badge badge-status"><?php echo $status['label']; ?></span>

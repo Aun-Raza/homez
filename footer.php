@@ -30,38 +30,34 @@
     <!-- Popular Search -->
     <div class="footer-col">
       <h4 class="footer-col-title">Popular Search</h4>
-      <ul class="footer-links">
-        <li><a href="#">Apartment for Sale</a></li>
-        <li><a href="#">Apartment for Rent</a></li>
-        <li><a href="#">Offices for Sale</a></li>
-        <li><a href="#">Offices for Rent</a></li>
-      </ul>
+      <?php wp_nav_menu([
+        "theme_location" => "footer_popular_search",
+        "container" => false,
+        "menu_class" => "footer-links",
+        "fallback_cb" => false
+      ]); ?>
     </div>
 
     <!-- Quick Links -->
     <div class="footer-col">
       <h4 class="footer-col-title">Quick Links</h4>
-      <ul class="footer-links">
-        <li><a href="#">Terms of Use</a></li>
-        <li><a href="#">Privacy Policy</a></li>
-        <li><a href="#">Pricing Plans</a></li>
-        <li><a href="#">Our Services</a></li>
-        <li><a href="#">Contact</a></li>
-        <li><a href="#">Careers</a></li>
-        <li><a href="#">FAQs</a></li>
-      </ul>
+      <?php wp_nav_menu([
+        "theme_location" => "footer_quick_links",
+        "container" => false,
+        "menu_class" => "footer-links",
+        "fallback_cb" => false
+      ]); ?>
     </div>
 
     <!-- Discovery -->
     <div class="footer-col">
       <h4 class="footer-col-title">Discovery</h4>
-      <ul class="footer-links">
-        <li><a href="#">Chicago</a></li>
-        <li><a href="#">Los Angeles</a></li>
-        <li><a href="#">New Jersey</a></li>
-        <li><a href="#">New York</a></li>
-        <li><a href="#">California</a></li>
-      </ul>
+      <?php wp_nav_menu([
+        "theme_location" => "footer_discovery",
+        "container" => false,
+        "menu_class" => "footer-links",
+        "fallback_cb" => false
+      ]); ?>
     </div>
 
   </div>
@@ -71,11 +67,9 @@
       &copy; <?php echo esc_html( get_bloginfo('name') ); ?> &mdash; All rights reserved
     </div>
     <ul class="footer-legal">
-      <li><a href="<?php echo esc_url( home_url('/privacy') ); ?>">Privacy</a></li>
+      <li><a href="<?php echo esc_url( home_url('/privacy-policy') ); ?>">Privacy</a></li>
       <li class="footer-legal-dot">&bull;</li>
-      <li><a href="<?php echo esc_url( home_url('/terms') ); ?>">Terms</a></li>
-      <li class="footer-legal-dot">&bull;</li>
-      <li><a href="<?php echo esc_url( home_url('/sitemap') ); ?>">Sitemap</a></li>
+      <li><a href="<?php echo esc_url( home_url('/terms-of-use') ); ?>">Terms</a></li>
     </ul>
   </div>
 </div>

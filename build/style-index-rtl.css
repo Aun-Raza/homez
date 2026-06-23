@@ -86,6 +86,11 @@ nav {
   list-style: none;
   flex: 1;
 }
+.nav-links li {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
 .nav-links a {
   display: flex;
   align-items: center;
@@ -106,6 +111,60 @@ nav {
 }
 .nav-links a svg {
   opacity: 0.6;
+}
+.nav-links .menu-item-has-children > a::after {
+  content: "";
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  margin-right: 2px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27 fill=%27none%27 stroke=%27rgba%28255,255,255,0.82%29%27 stroke-width=%272.5%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27%3E%3Cpolyline points=%276 9 12 15 18 9%27/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-size: contain;
+  vertical-align: middle;
+  opacity: 0.6;
+}
+.nav-links .sub-menu {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  min-width: 200px;
+  background: rgba(18, 22, 34, 0.98);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 10px;
+  padding: 6px;
+  list-style: none;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-8px);
+  transition: opacity 0.2s, transform 0.2s, visibility 0.2s;
+  z-index: 100;
+}
+.nav-links .sub-menu li {
+  display: block;
+  width: 100%;
+}
+.nav-links .sub-menu a {
+  display: block;
+  width: 100%;
+  padding: 8px 12px;
+  border-radius: 6px;
+  font-size: var(--font-size-sm);
+  color: rgba(255, 255, 255, 0.75);
+}
+.nav-links .sub-menu a:hover {
+  color: var(--color-base);
+  background: rgba(255, 255, 255, 0.07);
+}
+.nav-links li:hover > .sub-menu {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+.nav-links .current-menu-item > a {
+  color: var(--color-base);
+  background: rgba(255, 255, 255, 0.07);
 }
 .nav-sep {
   width: 1px;

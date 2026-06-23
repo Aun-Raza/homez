@@ -3,6 +3,13 @@
 function add_real_estate_features() {
   add_theme_support("title-tag");
   add_theme_support("post-thumbnails");
+
+  register_nav_menus([
+    "primary" => "Primary Navigation",
+    "footer_popular_search" => "Footer Popular Search Navigation",
+    "footer_quick_links" => "Footer Quick Links Navigation",
+    "footer_discovery" => "Footer Discovery Navigation",
+  ]);
 }
 
 add_action("after_setup_theme", "add_real_estate_features");

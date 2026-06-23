@@ -18,23 +18,12 @@
       <span class="nav-logo-text">homez</span>
     </a>
 
-    <ul class="nav-links">
-      <li><a href="<?php echo esc_url(site_url('/')); ?>">Home
-        <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
-      </a></li>
-      <li><a href="<?php echo esc_url(site_url('/listings')); ?>">Listings
-        <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
-      </a></li>
-      <li><a href="<?php echo esc_url(site_url('/agents')); ?>">Agents
-        <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
-      </a></li>
-      <li><a href="<?php echo esc_url(site_url('/blog')); ?>">Blog
-        <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
-      </a></li>
-      <li><a href="#">Pages
-        <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
-      </a></li>
-    </ul>
+    <?php wp_nav_menu([
+      "theme_location" => "primary",
+      "container" => false,
+      "menu_class" => "nav-links",
+      "fallback_cb" => false
+    ]); ?>
 
     <div class="nav-sep"></div>
 
@@ -46,12 +35,6 @@
         </svg>
         Login / Register
       </a>
-      <button class="btn-add">
-        Add Property
-        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-          <line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/>
-        </svg>
-      </button>
       <div class="nav-hamburger">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
           <line x1="3" y1="6" x2="21" y2="6"/>

@@ -70,6 +70,12 @@ nav {
   list-style: none;
   flex: 1;
 
+  li {
+    position: relative;
+    display: flex;
+    align-items: center;
+  }
+
   a {
     display: flex;
     align-items: center;
@@ -94,6 +100,74 @@ nav {
     svg {
       opacity: 0.6;
     }
+  }
+
+  .menu-item-has-children > a {
+    &::after {
+      content: '';
+      display: inline-block;
+      width: 10px;
+      height: 10px;
+      margin-left: 2px;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='rgba(255,255,255,0.82)' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-size: contain;
+      vertical-align: middle;
+      opacity: 0.6;
+    }
+  }
+
+  // ──── Dropdown ──────
+  .sub-menu {
+    position: absolute;
+    top: calc(100% + 8px);
+    left: 0;
+    min-width: 200px;
+    background: rgba(18, 22, 34, 0.98);
+    backdrop-filter: blur(8px);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 10px;
+    padding: 6px;
+    list-style: none;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-8px);
+    transition:
+      opacity 0.2s,
+      transform 0.2s,
+      visibility 0.2s;
+    z-index: 100;
+
+    li {
+      display: block;
+      width: 100%;
+    }
+
+    a {
+      display: block;
+      width: 100%;
+      padding: 8px 12px;
+      border-radius: 6px;
+      font-size: var(--font-size-sm);
+      color: rgba(255, 255, 255, 0.75);
+
+      &:hover {
+        color: var(--color-base);
+        background: rgba(255, 255, 255, 0.07);
+      }
+    }
+  }
+
+  // Show dropdown on hover
+  li:hover > .sub-menu {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+  }
+
+  .current-menu-item > a {
+    color: var(--color-base);
+    background: rgba(255, 255, 255, 0.07);
   }
 }
 

@@ -1,0 +1,84 @@
+// ── FAQ Accordion ────────────────────────────────────
+.faq-wrap {
+  max-width: var(--content-width); // 800px
+  margin: 0 auto;
+  padding: var(--space-3) var(--space-1);
+}
+
+.accordion {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.acc-item {
+  background: var(--color-base);
+  border: 1.5px solid var(--color-border);
+  border-radius: 12px;
+  overflow: hidden;
+  transition:
+    border-color 0.22s,
+    box-shadow 0.22s;
+
+  &.open {
+    border-color: var(--color-primary);
+    box-shadow: 0 6px 26px rgba(0, 0, 0, 0.06);
+  }
+}
+
+.acc-q {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 22px 24px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-family: var(--font-primary);
+  font-size: var(--font-size-md);
+  font-weight: 500;
+  color: var(--color-contrast);
+  text-align: left;
+  transition: color 0.2s;
+
+  &:hover {
+    color: var(--color-primary);
+  }
+}
+
+.acc-icon {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: #f2f2f2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  color: var(--color-contrast);
+  transition:
+    background 0.22s,
+    color 0.22s,
+    transform 0.3s;
+
+  .acc-item.open & {
+    background: var(--color-primary);
+    color: #fff;
+    transform: rotate(180deg);
+  }
+}
+
+.acc-a {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.32s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.acc-a-inner {
+  padding: 0 24px 24px;
+  font-size: var(--font-size-sm);
+  color: var(--color-text-muted);
+  line-height: 1.8;
+}

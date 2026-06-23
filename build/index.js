@@ -16,9 +16,11 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var _modules_PropertyType__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ./modules/PropertyType */ "./src/modules/PropertyType.js");
 /* harmony import */ var _modules_ReviewTestimony__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! ./modules/ReviewTestimony */ "./src/modules/ReviewTestimony.js");
 /* harmony import */ var _modules_PropertyGallery__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! ./modules/PropertyGallery */ "./src/modules/PropertyGallery.js");
+/* harmony import */ var _modules_Accordion__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! ./modules/Accordion */ "./src/modules/Accordion.js");
 
 
 // Our modules / classes
+
 
 
 
@@ -31,6 +33,66 @@ new _modules_FeaturedListing__WEBPACK_IMPORTED_MODULE_3__["default"]();
 new _modules_PropertyType__WEBPACK_IMPORTED_MODULE_4__["default"]();
 new _modules_ReviewTestimony__WEBPACK_IMPORTED_MODULE_5__["default"]();
 new _modules_PropertyGallery__WEBPACK_IMPORTED_MODULE_6__["default"]();
+new _modules_Accordion__WEBPACK_IMPORTED_MODULE_7__["default"]();
+
+/***/ },
+
+/***/ "./src/modules/Accordion.js"
+/*!**********************************!*\
+  !*** ./src/modules/Accordion.js ***!
+  \**********************************/
+(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__)
+/* harmony export */ });
+class Accordion {
+  constructor(selector = '.accordion') {
+    this.root = document.querySelector(selector);
+    if (!this.root) return;
+    this.items = Array.from(this.root.querySelectorAll('.acc-item'));
+    this.singleOpen = true; // set false to allow multiple open at once
+    this.init();
+  }
+  init() {
+    this.items.forEach(item => {
+      // Set initial height for any item marked open
+      this.setOpen(item, item.classList.contains('open'));
+      item.querySelector('.acc-q').addEventListener('click', () => {
+        const isOpen = item.classList.contains('open');
+        if (this.singleOpen) {
+          this.items.forEach(other => {
+            if (other !== item) this.setOpen(other, false);
+          });
+        }
+        this.setOpen(item, !isOpen);
+      });
+    });
+
+    // Keep the open panel's height correct when text reflows
+    window.addEventListener('resize', () => this.refresh());
+  }
+  setOpen(item, open) {
+    const panel = item.querySelector('.acc-a');
+    if (open) {
+      item.classList.add('open');
+      panel.style.maxHeight = panel.scrollHeight + 'px';
+    } else {
+      item.classList.remove('open');
+      panel.style.maxHeight = '0px';
+    }
+  }
+  refresh() {
+    this.items.forEach(item => {
+      if (item.classList.contains('open')) {
+        const panel = item.querySelector('.acc-a');
+        panel.style.maxHeight = panel.scrollHeight + 'px';
+      }
+    });
+  }
+}
+/* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (Accordion);
 
 /***/ },
 

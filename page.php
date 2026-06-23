@@ -1,6 +1,20 @@
-<?php get_header();
+<?php 
+  
+get_header();
+pageBanner(
+  get_the_title(),
+  "",
+  [
+    [ "name" => get_the_title(), "url" => get_the_permalink()]
+  ]
+); 
 
-echo get_the_title();
-echo the_content();
+?>
 
-get_footer(); ?>
+<div class="container">
+  <div class="container--narrow">
+  <?php echo the_content(); ?>
+  </div>
+</div>
+
+<?php get_footer(); ?>

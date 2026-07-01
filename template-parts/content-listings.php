@@ -11,14 +11,14 @@ if ($status_field != "for_sale_and_rend" && $status_field != "for_sale") {
 }
 
 ?>
-<a href="<?php the_permalink(); ?>" class="listing-card">
+<div class="listing-card">
   <div class="listing-img-wrap">
     <img src="<?php the_post_thumbnail("medium_large"); ?>" />
     <?php if (is_page("")) { ?>
       <span class="listing-badge">Featured</span>
     <?php } ?>
     <!-- Top pill -->
-    <?php if (($_GET["property_status"] == "for_rent" || $_GET["property_status"] == "") 
+    <?php if (($status_field == "for_rent" || $status_field == "") 
       && $rental_price) { ?>
       <span class="listing-price-pill">
         $<?php echo number_format($rental_price); ?>/mo
@@ -28,8 +28,11 @@ if ($status_field != "for_sale_and_rend" && $status_field != "for_sale") {
         $<?php echo number_format($price); ?>
       </span>
     <?php } ?>
+    <button class="fav-btn" aria-label="Remove from favorites">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" stroke="none"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+    </button>
   </div>
-  <div class="listing-body">
+  <a href="<?php the_permalink(); ?>" class="listing-body">
     <div class="listing-title"><?php echo get_field("property_title"); ?></div>
     <div class="listing-address"><?php echo get_field("address"); ?></div>
     <div class="listing-stats">
@@ -65,5 +68,5 @@ if ($status_field != "for_sale_and_rend" && $status_field != "for_sale") {
       ?>
       </span>
     </div>
-  </div>
-</a>
+  </a>
+</div>

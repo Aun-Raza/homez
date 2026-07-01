@@ -143,6 +143,10 @@
 
 .listing-body {
   padding: 18px 20px 20px;
+  display: block;
+  text-decoration: none;
+  color: inherit;
+  cursor: pointer;
 }
 
 .listing-title {
@@ -210,4 +214,28 @@
   margin-top: 28px;
 
   // Reuses .dot and .dot.active from your shared styles
+}
+
+.fav-btn {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: none;
+  background: rgba(255, 255, 255, 0.92);
+  color: var(--color-primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition:
+    background 0.2s,
+    transform 0.15s;
+
+  &:hover {
+    background: #fff;
+    transform: scale(1.08);
+  }
 }

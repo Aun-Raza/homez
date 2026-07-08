@@ -285,33 +285,65 @@ pageBanner(
     <aside class="sidebar">
       <div class="member-card">
         <div class="member-top">
-          <img class="member-avatar" src="<?php echo esc_url(get_the_post_thumbnail_url($listing_agent->ID)); ?>" alt="<?php echo $listing_agent->post_title; ?> picture" />
+          <img class="member-avatar" src="<?php echo esc_url(get_the_post_thumbnail_url($listing_agent->ID)); ?>" alt="<?php echo esc_attr($listing_agent->post_title); ?> picture" />
           <div>
-            <div class="member-name"><?php echo $listing_agent->post_title; ?></div>
-            <div class="member-role"><?php echo get_field("agent_title", $listing_agent->ID); ?></div>
+            <div class="member-name"><?php echo esc_html($listing_agent->post_title); ?></div>
+            <div class="member-role"><?php echo esc_html(get_field("agent_title", $listing_agent->ID)); ?></div>
           </div>
         </div>
-        <div class="member-contacts">
-          <a href="tel:6045551234" class="member-contact">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.4 2 2 0 0 1 3.6 1.21h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.91a16 16 0 0 0 6.29 6.29l.91-.91a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
-            <?php echo get_field("agent_phone", $listing_agent->ID); ?>
-          </a>
-          <a href="mailto:jordan@homez.com" class="member-contact">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><polyline points="22,6 12,13 2,6"/></svg>
-            <?php echo get_field("agent_email", $listing_agent->ID); ?>
-          </a>
-        </div>
-        <form class="member-form" onsubmit="return false">
-          <input type="text" placeholder="Your name" />
-          <input type="email" placeholder="Your email" />
-          <input type="tel" placeholder="Your phone" />
-          <textarea rows="3" placeholder="I'm interested in this property..."></textarea>
-          <button type="submit" class="btn-block btn-primary">Request Info</button>
-          <button type="button" class="btn-block btn-outline">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
-            Send Message
-          </button>
-        </form>
+        <?php if (is_user_logged_in()) { ?>
+          <div class="member-contacts">
+            <a href="tel:<?php echo esc_attr(get_field('agent_phone', $listing_agent->ID)); ?>" class="member-contact">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.4 2 2 0 0 1 3.6 1.21h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.91a16 16 0 0 0 6.29 6.29l.91-.91a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+              <?php echo esc_html(get_field("agent_phone", $listing_agent->ID)); ?>
+            </a>
+            <a href="mailto:<?php echo esc_attr(get_field('agent_email', $listing_agent->ID)); ?>" class="member-contact">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><polyline points="22,6 12,13 2,6"/></svg>
+              <?php echo esc_html(get_field("agent_email", $listing_agent->ID)); ?>
+            </a>
+          </div>
+          <form class="member-form" onsubmit="return false">
+            <input type="text" placeholder="Your name" />
+            <input type="email" placeholder="Your email" />
+            <input type="tel" placeholder="Your phone" />
+            <textarea rows="3" placeholder="I'm interested in this property..."></textarea>
+            <button type="submit" class="btn-block btn-primary">Request Info</button>
+            <button type="button" class="btn-block btn-outline">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+              Send Message
+            </button>
+          </form>
+        <?php } else { ?>
+          <div class="member-locked">
+            <div class="member-locked-preview">
+              <div class="member-contacts member-contacts--blurred">
+                <div class="member-contact">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.4 2 2 0 0 1 3.6 1.21h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.91a16 16 0 0 0 6.29 6.29l.91-.91a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                  +1 (***) ***-****
+                </div>
+                <div class="member-contact">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><polyline points="22,6 12,13 2,6"/></svg>
+                  ****@*****.com
+                </div>
+              </div>
+              <div class="member-form member-form--blurred">
+                <input type="text" placeholder="Your name" disabled />
+                <input type="email" placeholder="Your email" disabled />
+                <textarea rows="3" placeholder="I'm interested in this property..." disabled></textarea>
+              </div>
+            </div>
+            <div class="member-locked-overlay">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="11" width="18" height="11" rx="2"/>
+                <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+              </svg>
+              <p>Login to contact this agent</p>
+              <a href="<?php echo esc_url(site_url('/login')); ?>" class="gallery-login-btn">
+                Login
+              </a>
+            </div>
+          </div>
+        <?php } ?>
       </div>
     </aside>
     <?php } ?>

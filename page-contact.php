@@ -53,36 +53,78 @@ pageBanner(
 
     <!-- Form -->
     <div class="contact-card">
-      <form onsubmit="return false">
-        <div class="form-grid">
-          <div class="field">
-            <label for="c-name">Full Name</label>
-            <input id="c-name" type="text" placeholder="Your name" />
+      <?php if (is_user_logged_in()) { ?>
+        <form onsubmit="return false">
+          <div class="form-grid">
+            <div class="field">
+              <label for="c-name">Full Name</label>
+              <input id="c-name" type="text" placeholder="Your name" />
+            </div>
+            <div class="field">
+              <label for="c-email">Email</label>
+              <input id="c-email" type="email" placeholder="you@example.com" />
+            </div>
+            <div class="field">
+              <label for="c-phone">Phone</label>
+              <input id="c-phone" type="tel" placeholder="(000) 000-0000" />
+            </div>
+            <div class="field">
+              <label for="c-subject">Subject</label>
+              <input id="c-subject" type="text" placeholder="How can we help?" />
+            </div>
+            <div class="field full">
+              <label for="c-message">Message</label>
+              <textarea id="c-message" rows="5" placeholder="Write your message..."></textarea>
+            </div>
           </div>
-          <div class="field">
-            <label for="c-email">Email</label>
-            <input id="c-email" type="email" placeholder="you@example.com" />
+          <button type="submit" class="form-submit">
+            Send Message
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+          </button>
+        </form>
+      <?php } else { ?>
+        <div class="contact-locked">
+          <div class="contact-locked-preview">
+            <div class="form-grid">
+              <div class="field">
+                <label>Full Name</label>
+                <input type="text" placeholder="Your name" disabled />
+              </div>
+              <div class="field">
+                <label>Email</label>
+                <input type="email" placeholder="you@example.com" disabled />
+              </div>
+              <div class="field">
+                <label>Phone</label>
+                <input type="tel" placeholder="(000) 000-0000" disabled />
+              </div>
+              <div class="field">
+                <label>Subject</label>
+                <input type="text" placeholder="How can we help?" disabled />
+              </div>
+              <div class="field full">
+                <label>Message</label>
+                <textarea rows="5" placeholder="Write your message..." disabled></textarea>
+              </div>
+            </div>
+            <button class="form-submit" disabled>
+              Send Message
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+            </button>
           </div>
-          <div class="field">
-            <label for="c-phone">Phone</label>
-            <input id="c-phone" type="tel" placeholder="(000) 000-0000" />
-          </div>
-          <div class="field">
-            <label for="c-subject">Subject</label>
-            <input id="c-subject" type="text" placeholder="How can we help?" />
-          </div>
-          <div class="field full">
-            <label for="c-message">Message</label>
-            <textarea id="c-message" rows="5" placeholder="Write your message..."></textarea>
+          <div class="contact-locked-overlay">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="11" width="18" height="11" rx="2"/>
+              <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+            </svg>
+            <p>Login to send a message</p>
+            <a href="<?php echo esc_url(site_url('/login')); ?>" class="gallery-login-btn">
+              Login
+            </a>
           </div>
         </div>
-        <button type="submit" class="form-submit">
-          Send Message
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
-        </button>
-      </form>
+      <?php } ?>
     </div>
-
   </div>
 </div>
 

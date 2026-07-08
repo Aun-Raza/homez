@@ -119,10 +119,70 @@ pageBanner(
         alt="<?php echo esc_attr($gallery_img_5["alt"])  ?>" 
       />
       <?php } ?>
-      <div class="gallery-more">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
-        View all 8 photos
+      <?php if (is_user_logged_in()) { ?>
+        <div id="gallery-more" class="gallery-more">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="3" width="18" height="18" rx="2"/>
+            <circle cx="8.5" cy="8.5" r="1.5"/>
+            <polyline points="21 15 16 10 5 21"/>
+          </svg>
+          View all photos
+        </div>
+      <?php } else { ?>
+      <div class="gallery-blur">
+        <div class="gallery-blur-overlay"></div>
+        <div class="gallery-blur-content">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="11" width="18" height="11" rx="2"/>
+            <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+          </svg>
+          <p>Login to view all photos</p>
+          <a href="<?php echo esc_url(site_url('/login')); ?>" class="gallery-login-btn">
+            Login
+          </a>
+        </div>
       </div>
+    <?php } ?>
+    </div>
+    <div class="gallery-item" data-index="5" style="display: none">
+      <?php if (!empty($gallery_img_6) && isset($gallery_img_6["url"])) { ?>
+      <img 
+        src="<?php echo esc_url($gallery_img_6["url"])  ?>" 
+        alt="<?php echo esc_attr($gallery_img_6["alt"])  ?>" 
+      />
+      <?php } ?>
+    </div>
+    <div class="gallery-item" data-index="6" style="display: none">
+      <?php if (!empty($gallery_img_7) && isset($gallery_img_7["url"])) { ?>
+      <img 
+        src="<?php echo esc_url($gallery_img_7["url"])  ?>" 
+        alt="<?php echo esc_attr($gallery_img_7["alt"])  ?>" 
+      />
+      <?php } ?>
+    </div>
+    <div class="gallery-item" data-index="7" style="display: none">
+      <?php if (!empty($gallery_img_8) && isset($gallery_img_8["url"])) { ?>
+      <img 
+        src="<?php echo esc_url($gallery_img_8["url"])  ?>" 
+        alt="<?php echo esc_attr($gallery_img_8["alt"])  ?>" 
+      />
+      <?php } ?>
+    </div>
+    <div class="gallery-item" data-index="8" style="display: none">
+      <?php if (!empty($gallery_img_9) && isset($gallery_img_9["url"])) { ?>
+      <img 
+        src="<?php echo esc_url($gallery_img_9["url"])  ?>" 
+        alt="<?php echo esc_attr($gallery_img_9["alt"])  ?>" 
+      />
+      <?php } ?>
+    </div>
+    <div class="gallery-item" data-index="9" style="display: none">
+      <?php if (!empty($gallery_img_10) && isset($gallery_img_10["url"])) { ?>
+      <img 
+        src="<?php echo esc_url($gallery_img_10["url"])  ?>" 
+        alt="<?php echo esc_attr($gallery_img_10["alt"])  ?>" 
+      />
+      <?php } ?>
     </div>
   </div>
 

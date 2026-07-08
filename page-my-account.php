@@ -9,6 +9,8 @@ if ( !is_user_logged_in() ) {
 } 
 
 $current_user = wp_get_current_user();
+$user_id      = get_current_user_id();
+$liked_ids    = get_user_meta($user_id, 'homez_liked_listings', true) ?: [];
 ?>
 
 <div class="account-wrap">
@@ -49,16 +51,16 @@ $current_user = wp_get_current_user();
   <!-- Favorites -->
   <div class="fav-head">
     <h2>Favorite Listings</h2>
-    <span>3 saved</span>
+    <span><?php echo count($liked_ids); ?> saved</span>
   </div>
 
   <div class="listings-wrapper">
     <div class="listings-grid">
     <?php 
-    $numOfProperties = 3;
     $properties = new WP_Query([
-      "post_type" => "property",
-      "posts_per_page" => $numOfProperties
+      "post_type" => "listing",
+      'post__in'  => $liked_ids,       // ← query only these IDs
+      'orderby'   => 'post__in',       // ← preserve the order they were liked
     ]);
     while ($properties->have_posts()) {
       $properties->the_post();

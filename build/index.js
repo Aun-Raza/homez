@@ -17,9 +17,11 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var _modules_ReviewTestimony__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! ./modules/ReviewTestimony */ "./src/modules/ReviewTestimony.js");
 /* harmony import */ var _modules_PropertyGallery__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! ./modules/PropertyGallery */ "./src/modules/PropertyGallery.js");
 /* harmony import */ var _modules_Accordion__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! ./modules/Accordion */ "./src/modules/Accordion.js");
+/* harmony import */ var _modules_Like__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! ./modules/Like */ "./src/modules/Like.js");
 
 
 // Our modules / classes
+
 
 
 
@@ -34,6 +36,7 @@ new _modules_PropertyType__WEBPACK_IMPORTED_MODULE_4__["default"]();
 new _modules_ReviewTestimony__WEBPACK_IMPORTED_MODULE_5__["default"]();
 new _modules_PropertyGallery__WEBPACK_IMPORTED_MODULE_6__["default"]();
 new _modules_Accordion__WEBPACK_IMPORTED_MODULE_7__["default"]();
+new _modules_Like__WEBPACK_IMPORTED_MODULE_8__["default"]();
 
 /***/ },
 
@@ -168,6 +171,81 @@ class FeaturedListing {
 
 /***/ },
 
+/***/ "./src/modules/Like.js"
+/*!*****************************!*\
+  !*** ./src/modules/Like.js ***!
+  \*****************************/
+(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__)
+/* harmony export */ });
+class Like {
+  constructor() {
+    this.favBtns = Array.from(document.querySelectorAll('.fav-btn'));
+    if (!this.favBtns.length) return;
+    this.likes = window.homezData?.likes || [];
+    this.ajaxUrl = window.homezData?.ajaxUrl || '';
+    this.nonce = window.homezData?.nonce || '';
+    this.loggedIn = window.homezData?.isLoggedIn || false;
+    this.init();
+    console.log('homezData', window.homezData);
+  }
+  init() {
+    // Set initial state from server
+    this.favBtns.forEach(btn => {
+      const id = btn.dataset.listingId;
+      if (this.likes.includes(parseInt(id))) {
+        this.setLiked(btn, true);
+      }
+      btn.addEventListener('click', () => this.toggle(btn));
+    });
+  }
+  toggle(btn) {
+    if (!this.loggedIn) {
+      window.location.href = window.homezData?.loginUrl || '/login';
+      return;
+    }
+    const id = btn.dataset.listingId;
+    const liked = btn.getAttribute('data-liked') === 'true';
+
+    // Optimistic UI update
+    this.setLiked(btn, !liked);
+
+    // Send to server
+    fetch(this.ajaxUrl, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/x-www-form-urlencoded'
+      },
+      body: new URLSearchParams({
+        action: 'homez_toggle_like',
+        nonce: this.nonce,
+        listing_id: id
+      })
+    }).then(res => res.json()).then(data => {
+      if (!data.success) {
+        // Revert on failure
+        this.setLiked(btn, liked);
+      }
+    }).catch(() => {
+      // Revert on error
+      this.setLiked(btn, liked);
+    });
+  }
+  setLiked(btn, liked) {
+    const svg = btn.querySelector('svg');
+    btn.setAttribute('data-liked', liked);
+    btn.setAttribute('aria-label', liked ? 'Remove from favorites' : 'Add to favorites');
+    svg.setAttribute('fill', liked ? 'currentColor' : 'none');
+    svg.setAttribute('stroke', liked ? 'none' : 'currentColor');
+  }
+}
+/* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (Like);
+
+/***/ },
+
 /***/ "./src/modules/PropertiesByCities.js"
 /*!*******************************************!*\
   !*** ./src/modules/PropertiesByCities.js ***!
@@ -247,7 +325,8 @@ __webpack_require__.r(__webpack_exports__);
 class PropertyGallery {
   constructor() {
     this.lightbox = document.getElementById('lightbox');
-    if (!this.lightbox) return;
+    this.galleryMore = document.getElementById('gallery-more');
+    if (!this.lightbox || !this.galleryMore) return;
 
     // Full image list passed from PHP (falls back to the visible <img> srcs)
     this.images = Array.isArray(window.HOMEZ_GALLERY) && window.HOMEZ_GALLERY.length ? window.HOMEZ_GALLERY : Array.from(document.querySelectorAll('.gallery-item img')).map(img => img.src);

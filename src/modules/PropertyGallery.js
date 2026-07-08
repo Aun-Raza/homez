@@ -1,7 +1,8 @@
 class PropertyGallery {
   constructor() {
     this.lightbox = document.getElementById('lightbox');
-    if (!this.lightbox) return;
+    this.galleryMore = document.getElementById('gallery-more');
+    if (!this.lightbox || !this.galleryMore) return;
 
     // Full image list passed from PHP (falls back to the visible <img> srcs)
     this.images =

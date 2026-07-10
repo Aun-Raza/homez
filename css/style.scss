@@ -2,31 +2,41 @@
 
 @use 'base/variables';
 @use 'base/utility_classes';
-@use 'modules/navbar';
-@use 'modules/footer';
-@use 'modules/_listings';
-@use 'modules/search_bar';
 
-// ── FRONT PAGE ────────────────────────────────────────────
+// ── Components ────────────────────────────────────────
 
-@use 'modules/hero';
-@use 'modules/explore_types';
-@use 'modules/help';
-@use 'modules/properties_by_cities';
-@use 'modules/selling_options';
-@use 'modules/review_testimony';
-@use 'modules/blog_list';
+@use 'components/header';
+@use 'components/footer';
+@use 'components/search_bar';
+@use 'components/listings';
+@use 'components/page_banner';
+
+// ── FRONT PAGE SECTIONS ──────────────────────────────
+
+@use 'home/hero';
+@use 'home/explore_apartment_types';
+@use 'home/realtor_help';
+@use 'home/properties_by_cities';
+@use 'home/find_selling_options';
+@use 'home/review_testimony';
+
+// ── SINGLE ────────────────────────────────────────
+
+@use 'single/agent';
+@use 'single/property';
+
+// ── Archives ────────────────────────────────────────
+
+@use 'archives/blogs';
+@use 'archives/agents';
 
 // ── Pages ────────────────────────────────────────
 
-@use 'modules/property-details';
-@use 'modules/agents';
-@use 'modules/agent';
-@use 'modules/about-us';
-@use 'modules/faq';
-@use 'modules/contact';
-@use 'modules/auth';
-@use 'modules/my-account';
+@use 'pages/faq';
+@use 'pages/contact';
+@use 'pages/my-account';
+@use 'pages/login';
+@use 'pages/about-us';
 
 // ── GLOBAL RESET ────────────────────────────────────────
 

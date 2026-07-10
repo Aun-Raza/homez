@@ -115,59 +115,6 @@
   gap: 10px;
 }
 
-.btn-block {
-  width: 100%;
-  padding: 14px;
-  border-radius: 9px;
-  border: none;
-  font-family: var(--font-primary);
-  font-size: var(--font-size-sm);
-  font-weight: 500;
-  cursor: pointer;
-  transition:
-    background 0.2s,
-    border-color 0.2s,
-    box-shadow 0.2s;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  text-decoration: none;
-}
-.btn-primary {
-  background: var(--color-primary);
-  color: #fff;
-  &:hover {
-    background: var(--color-primary-dark);
-  }
-}
-.btn-outline {
-  background: var(--color-base);
-  border: 1.5px solid var(--color-border);
-  color: var(--color-contrast);
-
-  &:hover {
-    border-color: var(--color-contrast);
-    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
-  }
-}
-
-// Cards
-.card {
-  background: var(--color-base);
-  border-radius: 16px;
-  padding: 28px;
-  box-shadow: 0 2px 14px rgba(0, 0, 0, 0.04);
-  margin-bottom: 20px;
-
-  h2 {
-    font-family: var(--font-primary);
-    font-size: var(--font-size-md);
-    font-weight: 600;
-    margin-bottom: 20px;
-  }
-}
-
 // Stat strip
 .agent-stats {
   display: grid;
@@ -223,34 +170,6 @@
   }
 }
 
-// Details list
-.details-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 0 40px;
-
-  @media (max-width: 620px) {
-    grid-template-columns: 1fr;
-  }
-}
-.detail-row {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 13px 0;
-  border-bottom: 1px solid var(--color-border-light);
-  font-size: var(--font-size-sm);
-
-  .dk {
-    color: var(--color-text-muted);
-  }
-  .dv {
-    font-weight: 600;
-    color: var(--color-contrast);
-    text-align: right;
-  }
-}
-
 // Chips
 .chips {
   display: flex;
@@ -296,96 +215,43 @@
   }
 }
 
-.listing-card {
-  background: var(--color-base);
-  border-radius: 14px;
-  overflow: hidden;
-  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
-  transition:
-    box-shadow 0.22s,
-    transform 0.22s;
+// Tighter sizing for listing cards embedded in the agent profile grid
+.agent-listings {
+  .listing-img-wrap {
+    height: 180px;
+    background: #e8e8e8;
+  }
 
-  &:hover {
-    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.12);
-    transform: translateY(-3px);
+  .listing-badge {
+    top: 12px;
+    left: 12px;
+  }
 
-    .listing-img-wrap img {
-      transform: scale(1.04);
-    }
+  .listing-body {
+    padding: 16px 18px 18px;
+  }
+
+  .listing-title {
+    margin-bottom: 3px;
+  }
+
+  .listing-address {
+    margin-bottom: 12px;
+  }
+
+  .listing-stats {
+    gap: 14px;
+    margin-bottom: 12px;
+    padding-bottom: 12px;
   }
 }
-.listing-img-wrap {
-  position: relative;
-  height: 180px;
-  overflow: hidden;
-  background: #e8e8e8;
 
-  img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    transition: transform 0.4s;
-  }
-}
-.listing-badge {
-  position: absolute;
-  top: 12px;
-  left: 12px;
-  background: var(--color-primary);
-  color: #fff;
-  font-size: 10px;
-  font-weight: 600;
-  letter-spacing: 0.8px;
-  text-transform: uppercase;
-  padding: 4px 10px;
-  border-radius: 4px;
-}
-.listing-body {
-  padding: 16px 18px 18px;
-}
-.listing-title {
-  font-size: var(--font-size-sm);
-  font-weight: 700;
-  color: var(--color-contrast);
-  margin-bottom: 3px;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-.listing-address {
-  font-size: var(--font-size-xs);
-  color: var(--color-text-muted);
-  margin-bottom: 12px;
-}
-.listing-stats {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  margin-bottom: 12px;
-  padding-bottom: 12px;
-  border-bottom: 1px solid var(--color-border-light);
-}
-.listing-stat {
-  display: flex;
-  align-items: center;
-  gap: 5px;
-  font-size: var(--font-size-xs);
-  color: var(--color-text-muted);
-
-  svg {
-    color: #aaa;
-    flex-shrink: 0;
-  }
-}
 .listing-foot {
   display: flex;
   align-items: center;
   justify-content: space-between;
 }
-.listing-tag {
-  font-size: var(--font-size-xs);
-  color: var(--color-text-muted);
-}
+
 .listing-price {
   font-size: var(--font-size-sm);
   font-weight: 700;

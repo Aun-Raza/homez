@@ -9,7 +9,7 @@ pageBanner(
   );
 ?>
 
-<div class="container">
+<div class="inner">
   <?php get_template_part("template-parts/content", "blogs"); ?>
 </div>
 

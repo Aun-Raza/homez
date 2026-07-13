@@ -1,7 +1,6 @@
 <!-- Properties by Cities -->
 <section class="cities-section">
-  <div class="cities-inner">
-
+  <div class="inner">
     <div class="cities-header">
       <div class="cities-header-left">
         <h2>Properties by Cities</h2>

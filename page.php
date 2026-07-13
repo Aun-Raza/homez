@@ -11,8 +11,8 @@ pageBanner(
 
 ?>
 
-<div class="container">
-  <div class="container--narrow">
+<div class="inner">
+  <div class="inner--narrow">
   <?php echo the_content(); ?>
   </div>
 </div>

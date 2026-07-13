@@ -10,11 +10,11 @@
   );
 ?>
 
-<div class="container">
-<div class="container--narrow">
-  <!-- <img src="<?php the_post_thumbnail(); ?>" alt="blog picture" /> -->
-  <p><?php the_content(); ?></p>
-</div>
+<div class="inner">
+  <div class="inner--narrow">
+    <!-- <img src="<?php the_post_thumbnail(); ?>" alt="blog picture" /> -->
+    <p><?php the_content(); ?></p>
+  </div>
 
 </div>
 

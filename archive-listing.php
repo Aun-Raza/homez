@@ -10,7 +10,7 @@ pageBanner(
 
 ?>
 
-<div class="container">
+<div class="inner">
 
   <?php get_template_part("template-parts/searchform", "listings"); ?>
   <div class="listings-wrapper">

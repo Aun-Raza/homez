@@ -11,12 +11,6 @@ pageBanner(
 
 ?>
 
-<!-- <div class="container">
-  <div class="container--narrow">
-  
-  </div>
-</div> -->
-
 <div class="faq-wrap">
   <div class="accordion" id="accordion">
 

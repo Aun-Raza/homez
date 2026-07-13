@@ -1,6 +1,6 @@
 <!-- People Love Living with Homez -->
 <section class="reviews-section">
-  <div class="reviews-inner">
+  <div class="inner">
 
     <div class="reviews-header">
       <div class="reviews-header-left">

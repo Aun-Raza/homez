@@ -1,6 +1,6 @@
 <!-- Explore Apartment Types -->
 <section class="types-section">
-  <div class="types-inner">
+  <div class="inner">
     <div class="types-header">
       <div class="types-header-left">
         <h2>Explore Apartment Types</h2>

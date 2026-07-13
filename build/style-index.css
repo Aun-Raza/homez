@@ -27,12 +27,13 @@
   --content-width: 800px;
   --wide-width: 1200px;
 }
-.container {
+.inner {
   max-width: var(--wide-width);
-  margin-inline: auto auto;
-  margin-block: var(--space-1);
+  margin: 0 auto;
+  margin-top: 2rem;
+  padding: 0 var(--space-1);
 }
-.container--narrow {
+.inner--narrow {
   max-width: var(--content-width);
 }
 .btn-block {
@@ -1092,11 +1093,6 @@ nav {
   background: var(--color-base);
   padding: var(--space-3) 0;
 }
-.types-inner {
-  max-width: var(--wide-width);
-  margin: 0 auto;
-  padding: 0 var(--space-1);
-}
 .types-header {
   display: flex;
   align-items: flex-start;
@@ -1223,11 +1219,6 @@ nav {
   background: var(--color-base);
   padding: var(--space-3) 0;
 }
-.help-inner {
-  max-width: var(--wide-width);
-  margin: 0 auto;
-  padding: 0 var(--space-1);
-}
 .help-header {
   text-align: center;
   margin-bottom: var(--space-2);
@@ -1325,11 +1316,6 @@ nav {
 .cities-section {
   background: var(--color-base);
   padding: var(--space-3) 0;
-}
-.cities-inner {
-  max-width: var(--wide-width);
-  margin: 0 auto;
-  padding: 0 var(--space-1);
 }
 .cities-header {
   display: flex;
@@ -1630,11 +1616,6 @@ nav {
 .reviews-section {
   background: #fdf3f0;
   padding: var(--space-3) 0;
-}
-.reviews-inner {
-  max-width: var(--wide-width);
-  margin: 0 auto;
-  padding: 0 var(--space-1);
 }
 .reviews-header {
   display: flex;

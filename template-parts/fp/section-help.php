@@ -1,6 +1,6 @@
 <!-- See How Realtor Can Help -->
 <section class="help-section">
-  <div class="help-inner">
+  <div class="inner">
 
     <div class="help-header">
       <h2>See How Realtor Can Help</h2>

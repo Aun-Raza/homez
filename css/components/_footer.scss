@@ -11,11 +11,16 @@
   padding: 0 var(--space-1);
   display: grid;
   grid-template-columns: 1.4fr 1fr 1fr 1fr;
-  gap: clamp(32px, 4vw, 60px);
+  gap: var(--space-4);
 
   @media (max-width: 900px) {
-    grid-template-columns: 1fr;
-    gap: 36px;
+    grid-template-columns: 1.4fr 1fr 1fr;
+    gap: var(--space-3);
+  }
+
+  @media (max-width: 512px) {
+    grid-template-columns: 1.4fr 1fr;
+    gap: var(--space-2);
   }
 }
 

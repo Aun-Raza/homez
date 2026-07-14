@@ -37,11 +37,11 @@ $gallery_img_10 = get_field('gallery_image_10');
 $listing_agent_field = get_field("listing_agent");
 $listing_agent = $listing_agent_field[0] ?? null;
 
-$location_string = "$address, $city, $province_state $postal_code";
+$location_string = "$city, $province_state, $postal_code";
 
 pageBanner(
   $property_title,
-  $address,
+  "",
   [
     [ "name" => "Listings", "url" => site_url("/listings")],
     [ "name" => $address, "url" => get_the_permalink()]
@@ -52,8 +52,9 @@ pageBanner(
 
 <div class="single-page listing-detail">
   <!-- Title row -->
-  <div class="title-row">
+  <div class="listing-title-row">
     <div class="title-left">
+      <h1><?php echo $address; ?></h1>
       <div class="title-address">
         <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
           <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/>

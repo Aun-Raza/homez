@@ -10,14 +10,15 @@
 
 __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var _css_style_scss__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ../css/style.scss */ "./css/style.scss");
-/* harmony import */ var _modules_PropertiesByCities__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./modules/PropertiesByCities */ "./src/modules/PropertiesByCities.js");
-/* harmony import */ var _modules_SearchProperties__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./modules/SearchProperties */ "./src/modules/SearchProperties.js");
-/* harmony import */ var _modules_FeaturedListing__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ./modules/FeaturedListing */ "./src/modules/FeaturedListing.js");
-/* harmony import */ var _modules_PropertyType__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ./modules/PropertyType */ "./src/modules/PropertyType.js");
-/* harmony import */ var _modules_ReviewTestimony__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! ./modules/ReviewTestimony */ "./src/modules/ReviewTestimony.js");
-/* harmony import */ var _modules_PropertyGallery__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! ./modules/PropertyGallery */ "./src/modules/PropertyGallery.js");
-/* harmony import */ var _modules_Accordion__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! ./modules/Accordion */ "./src/modules/Accordion.js");
-/* harmony import */ var _modules_Like__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! ./modules/Like */ "./src/modules/Like.js");
+/* harmony import */ var _modules_MobileNav__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./modules/MobileNav */ "./src/modules/MobileNav.js");
+/* harmony import */ var _modules_PropertiesByCities__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./modules/PropertiesByCities */ "./src/modules/PropertiesByCities.js");
+/* harmony import */ var _modules_SearchProperties__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ./modules/SearchProperties */ "./src/modules/SearchProperties.js");
+/* harmony import */ var _modules_FeaturedListing__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ./modules/FeaturedListing */ "./src/modules/FeaturedListing.js");
+/* harmony import */ var _modules_PropertyType__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! ./modules/PropertyType */ "./src/modules/PropertyType.js");
+/* harmony import */ var _modules_ReviewTestimony__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! ./modules/ReviewTestimony */ "./src/modules/ReviewTestimony.js");
+/* harmony import */ var _modules_PropertyGallery__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! ./modules/PropertyGallery */ "./src/modules/PropertyGallery.js");
+/* harmony import */ var _modules_Accordion__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! ./modules/Accordion */ "./src/modules/Accordion.js");
+/* harmony import */ var _modules_Like__WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__(/*! ./modules/Like */ "./src/modules/Like.js");
 
 
 // Our modules / classes
@@ -29,14 +30,16 @@ __webpack_require__.r(__webpack_exports__);
 
 
 
-new _modules_PropertiesByCities__WEBPACK_IMPORTED_MODULE_1__["default"]();
-new _modules_SearchProperties__WEBPACK_IMPORTED_MODULE_2__["default"]();
-new _modules_FeaturedListing__WEBPACK_IMPORTED_MODULE_3__["default"]();
-new _modules_PropertyType__WEBPACK_IMPORTED_MODULE_4__["default"]();
-new _modules_ReviewTestimony__WEBPACK_IMPORTED_MODULE_5__["default"]();
-new _modules_PropertyGallery__WEBPACK_IMPORTED_MODULE_6__["default"]();
-new _modules_Accordion__WEBPACK_IMPORTED_MODULE_7__["default"]();
-new _modules_Like__WEBPACK_IMPORTED_MODULE_8__["default"]();
+
+new _modules_MobileNav__WEBPACK_IMPORTED_MODULE_1__["default"]();
+new _modules_PropertiesByCities__WEBPACK_IMPORTED_MODULE_2__["default"]();
+new _modules_SearchProperties__WEBPACK_IMPORTED_MODULE_3__["default"]();
+new _modules_FeaturedListing__WEBPACK_IMPORTED_MODULE_4__["default"]();
+new _modules_PropertyType__WEBPACK_IMPORTED_MODULE_5__["default"]();
+new _modules_ReviewTestimony__WEBPACK_IMPORTED_MODULE_6__["default"]();
+new _modules_PropertyGallery__WEBPACK_IMPORTED_MODULE_7__["default"]();
+new _modules_Accordion__WEBPACK_IMPORTED_MODULE_8__["default"]();
+new _modules_Like__WEBPACK_IMPORTED_MODULE_9__["default"]();
 
 /***/ },
 
@@ -243,6 +246,59 @@ class Like {
   }
 }
 /* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (Like);
+
+/***/ },
+
+/***/ "./src/modules/MobileNav.js"
+/*!**********************************!*\
+  !*** ./src/modules/MobileNav.js ***!
+  \**********************************/
+(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__)
+/* harmony export */ });
+class MobileNav {
+  constructor() {
+    this.nav = document.querySelector('nav');
+    this.hamburger = document.getElementById('navHamburger');
+    this.drawer = document.getElementById('navMobile');
+    if (!this.hamburger || !this.drawer) return;
+    this.hamburger.addEventListener('click', () => this.toggle());
+
+    // Close when a mobile link is tapped
+    this.drawer.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => this.close());
+    });
+
+    // Close when clicking outside the nav
+    document.addEventListener('click', e => {
+      if (!this.nav.contains(e.target)) this.close();
+    });
+
+    // Close and reset when resizing back to desktop
+    window.addEventListener('resize', () => {
+      if (window.innerWidth > 768) this.close();
+    });
+  }
+  toggle() {
+    this.drawer.classList.contains('open') ? this.close() : this.open();
+  }
+  open() {
+    this.drawer.classList.add('open');
+    this.nav.classList.add('menu-open');
+    this.hamburger.setAttribute('aria-expanded', 'true');
+    this.drawer.setAttribute('aria-hidden', 'false');
+  }
+  close() {
+    this.drawer.classList.remove('open');
+    this.nav.classList.remove('menu-open');
+    this.hamburger.setAttribute('aria-expanded', 'false');
+    this.drawer.setAttribute('aria-hidden', 'true');
+  }
+}
+/* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (MobileNav);
 
 /***/ },
 

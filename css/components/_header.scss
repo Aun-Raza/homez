@@ -1,13 +1,7 @@
-// ── NAVBAR ──────────────────────────────────────────────
-// All values reference theme.json presets via WP CSS variables:
-//
-//  Colors   → --wp--preset--color--{slug}
-//  Fonts    → --wp--preset--font-family--{slug}
-//  Sizes    → --wp--preset--font-size--{slug}
+// ── NAVBAR ───────────────────────────────────────────────
 
 nav {
   position: sticky;
-  overflow: hidden;
   top: 0;
   left: 0;
   right: 0;
@@ -36,7 +30,7 @@ nav {
   }
 }
 
-// Logo
+// ── Logo ─────────────────────────────────────────────
 .nav-logo {
   display: flex;
   align-items: center;
@@ -63,7 +57,7 @@ nav {
   }
 }
 
-// Links
+// ── Desktop links ─────────────────────────────────────
 .nav-links {
   display: flex;
   align-items: center;
@@ -103,22 +97,20 @@ nav {
     }
   }
 
-  .menu-item-has-children > a {
-    &::after {
-      content: '';
-      display: inline-block;
-      width: 10px;
-      height: 10px;
-      margin-left: 2px;
-      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='rgba(255,255,255,0.82)' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
-      background-repeat: no-repeat;
-      background-size: contain;
-      vertical-align: middle;
-      opacity: 0.6;
-    }
+  .menu-item-has-children > a::after {
+    content: '';
+    display: inline-block;
+    width: 10px;
+    height: 10px;
+    margin-left: 2px;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='rgba(255,255,255,0.82)' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-size: contain;
+    vertical-align: middle;
+    opacity: 0.6;
   }
 
-  // ──── Dropdown ──────
+  // ── Dropdown ────────────────────────────────────────
   .sub-menu {
     position: absolute;
     top: calc(100% + 8px);
@@ -159,7 +151,6 @@ nav {
     }
   }
 
-  // Show dropdown on hover
   li:hover > .sub-menu {
     opacity: 1;
     visibility: visible;
@@ -172,7 +163,7 @@ nav {
   }
 }
 
-// Separator
+// ── Separator ────────────────────────────────────────
 .nav-sep {
   width: 1px;
   height: 30px;
@@ -181,7 +172,7 @@ nav {
   flex-shrink: 0;
 }
 
-// Actions
+// ── Actions ──────────────────────────────────────────
 .nav-actions {
   display: flex;
   align-items: center;
@@ -237,20 +228,147 @@ nav {
   }
 }
 
+// ── Hamburger ────────────────────────────────────────
 .nav-hamburger {
-  display: flex;
+  display: none; // shown only on mobile
   align-items: center;
   justify-content: center;
   width: 36px;
   height: 36px;
+  margin-left: auto;
+  flex-shrink: 0;
+  background: none;
+  border: none;
+  padding: 0;
   cursor: pointer;
-  margin-left: 8px;
   color: rgba(255, 255, 255, 0.7);
   border-radius: 6px;
-  transition: background 0.2s;
+  transition:
+    background 0.2s,
+    color 0.2s;
 
   &:hover {
     background: rgba(255, 255, 255, 0.08);
     color: var(--color-base);
+  }
+
+  .nav-hamburger-close {
+    display: none;
+  }
+}
+
+nav.menu-open .nav-hamburger {
+  .nav-hamburger-icon {
+    display: none;
+  }
+  .nav-hamburger-close {
+    display: block;
+  }
+}
+
+// ── Mobile drawer ─────────────────────────────────────
+.nav-mobile {
+  display: none; // only rendered on mobile
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  background: rgba(18, 22, 34, 0.98);
+  backdrop-filter: blur(8px);
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+
+  &.open {
+    max-height: 100vh;
+  }
+}
+
+.nav-mobile-inner {
+  padding: 8px 20px 28px;
+}
+
+.nav-mobile-links {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 4px;
+
+  > li {
+    border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+
+    > a {
+      display: block;
+      padding: 14px 0;
+      font-family: var(--font-primary);
+      font-size: var(--font-size-md);
+      font-weight: 500;
+      color: rgba(255, 255, 255, 0.82);
+      text-decoration: none;
+      transition: color 0.2s;
+
+      &:hover {
+        color: #fff;
+      }
+    }
+  }
+
+  // Sub-menu always expanded on mobile
+  .sub-menu {
+    list-style: none;
+    padding: 0 0 10px 16px;
+
+    a {
+      display: block;
+      padding: 8px 0;
+      font-size: var(--font-size-sm);
+      color: rgba(255, 255, 255, 0.55);
+      text-decoration: none;
+      transition: color 0.2s;
+
+      &:hover {
+        color: rgba(255, 255, 255, 0.9);
+      }
+    }
+  }
+}
+
+.nav-mobile-actions {
+  padding-top: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+
+  .nav-login {
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 8px;
+    padding: 13px 16px;
+    white-space: normal;
+  }
+
+  .btn-add {
+    justify-content: center;
+    padding: 13px 16px;
+  }
+}
+
+// ── Mobile breakpoint ─────────────────────────────────
+@media (max-width: 1000px) {
+  nav {
+    padding: 0 20px;
+  }
+
+  .nav-links,
+  .nav-sep,
+  .nav-actions {
+    display: none;
+  }
+
+  .nav-hamburger {
+    display: flex;
+  }
+
+  .nav-mobile {
+    display: block;
   }
 }

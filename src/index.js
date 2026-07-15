@@ -1,6 +1,7 @@
 import '../css/style.scss';
 
 // Our modules / classes
+import MobileNav from './modules/MobileNav';
 import PropertiesByCities from './modules/PropertiesByCities';
 import SearchProperties from './modules/SearchProperties';
 import FeaturedListing from './modules/FeaturedListing';
@@ -10,6 +11,7 @@ import PropertyGallery from './modules/PropertyGallery';
 import Accordion from './modules/Accordion';
 import Like from './modules/Like';
 
+new MobileNav();
 new PropertiesByCities();
 new SearchProperties();
 new FeaturedListing();

@@ -18,11 +18,11 @@
       <div class="footer-contacts">
         <div class="footer-contact">
           <div class="footer-contact-label">Total Free Customer Care</div>
-          <a href="tel:0881234567890" class="footer-contact-value">+(088) 123 456 789</a>
+          <a href="#" class="footer-contact-value">+(088) 123 456 789</a>
         </div>
         <div class="footer-contact">
           <div class="footer-contact-label">Live Support?</div>
-          <a href="mailto:hi@homez.com" class="footer-contact-value">hi@homez.com</a>
+          <a href="#" class="footer-contact-value">hi@homez.com</a>
         </div>
       </div>
     </div>

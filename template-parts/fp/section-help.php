@@ -29,7 +29,7 @@
         </div>
         <h3>Buy a property</h3>
         <p>Nullam sollicitudin blandit eros eu pretium. Nullam maximus ultricies auctor.</p>
-        <a href="<?php echo esc_url( home_url('/buy') ); ?>" class="help-btn outlined">
+        <a href="#" class="help-btn outlined">
           Find a home
           <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
             <line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/>
@@ -57,7 +57,7 @@
         </div>
         <h3>Sell a property</h3>
         <p>Nullam sollicitudin blandit eros eu pretium. Nullam maximus ultricies auctor.</p>
-        <a href="<?php echo esc_url( home_url('/sell') ); ?>" class="help-btn filled">
+        <a href="#" class="help-btn filled">
           Place an ad
           <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
             <line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/>
@@ -87,7 +87,7 @@
         </div>
         <h3>Rent a property</h3>
         <p>Nullam sollicitudin blandit eros eu pretium. Nullam maximus ultricies auctor.</p>
-        <a href="<?php echo esc_url( home_url('/rent') ); ?>" class="help-btn outlined">
+        <a href="#" class="help-btn outlined">
           Find a rental
           <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
             <line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/>

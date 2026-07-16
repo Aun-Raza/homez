@@ -18,7 +18,7 @@
       <div class="types-track" id="typesTrack">
 
         <!-- Houses -->
-        <a href="<?php echo site_url("/properties/?property_type=house"); ?>" class="type-card active">
+        <a href="<?php echo site_url("/listings/?property_type=house"); ?>" class="type-card active">
           <div class="type-icon-wrap">
             <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#888" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
               <path d="M3 9.5L12 3l9 6.5V20a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9.5z"/>
@@ -26,11 +26,11 @@
             </svg>
           </div>
           <div class="type-name">Houses</div>
-          <div class="type-count">7 Properties</div>
+          <div class="type-count">7 Listings</div>
         </a>
 
         <!-- Apartments -->
-        <a href="<?php echo site_url("/properties/?property_type=apartment"); ?>" class="type-card">
+        <a href="<?php echo site_url("/listings/?property_type=apartment"); ?>" class="type-card">
           <div class="type-icon-wrap">
             <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#888" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
               <rect x="3" y="3" width="18" height="18" rx="1"/>
@@ -38,11 +38,11 @@
             </svg>
           </div>
           <div class="type-name">Apartments</div>
-          <div class="type-count">3 Properties</div>
+          <div class="type-count">3 Listings</div>
         </a>
 
         <!-- Office -->
-        <a href="<?php echo site_url("/properties/?property_type=office"); ?>" class="type-card">
+        <a href="<?php echo site_url("/listings/?property_type=office"); ?>" class="type-card">
           <div class="type-icon-wrap">
             <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#888" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
               <rect x="2" y="7" width="20" height="15" rx="1"/>
@@ -52,11 +52,11 @@
             </svg>
           </div>
           <div class="type-name">Office</div>
-          <div class="type-count">4 Properties</div>
+          <div class="type-count">4 Listings</div>
         </a>
 
         <!-- Villa -->
-        <a href="<?php echo site_url("/properties/?property_type=villa"); ?>" class="type-card">
+        <a href="<?php echo site_url("/listings/?property_type=villa"); ?>" class="type-card">
           <div class="type-icon-wrap">
             <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#888" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
               <path d="M2 20h20"/>
@@ -66,11 +66,11 @@
             </svg>
           </div>
           <div class="type-name">Villa</div>
-          <div class="type-count">4 Properties</div>
+          <div class="type-count">4 Listings</div>
         </a>
 
         <!-- Townhome -->
-        <a href="<?php echo site_url("/properties/?property_type=townhome"); ?>" class="type-card">
+        <a href="<?php echo site_url("/listings/?property_type=townhome"); ?>" class="type-card">
           <div class="type-icon-wrap">
             <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#888" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
               <path d="M1 20h22"/>
@@ -81,11 +81,11 @@
             </svg>
           </div>
           <div class="type-name">Townhome</div>
-          <div class="type-count">2 Properties</div>
+          <div class="type-count">2 Listings</div>
         </a>
 
         <!-- Bungalow -->
-        <a href="<?php echo site_url("/properties/?property_type=bungalow"); ?>" class="type-card">
+        <a href="<?php echo site_url("/listings/?property_type=bungalow"); ?>" class="type-card">
           <div class="type-icon-wrap">
             <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#888" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
               <path d="M2 12L12 4l10 8"/>
@@ -95,11 +95,11 @@
             </svg>
           </div>
           <div class="type-name">Bungalow</div>
-          <div class="type-count">1 Property</div>
+          <div class="type-count">1 Listings</div>
         </a>
 
         <!-- Loft -->
-        <a href="<?php echo site_url("/properties/?property_type=loft"); ?>" class="type-card">
+        <a href="<?php echo site_url("/listings/?property_type=loft"); ?>" class="type-card">
           <div class="type-icon-wrap">
             <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#888" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
               <rect x="3" y="3" width="18" height="18" rx="1"/>
@@ -109,11 +109,11 @@
             </svg>
           </div>
           <div class="type-name">Loft</div>
-          <div class="type-count">2 Properties</div>
+          <div class="type-count">2 Listings</div>
         </a>
 
         <!-- Studio -->
-        <a href="<?php echo site_url("/properties/?property_type=studio"); ?>" class="type-card">
+        <a href="<?php echo site_url("/listings/?property_type=studio"); ?>" class="type-card">
           <div class="type-icon-wrap">
             <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#888" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
               <rect x="3" y="5" width="18" height="14" rx="1"/>
@@ -122,7 +122,7 @@
             </svg>
           </div>
           <div class="type-name">Studio</div>
-          <div class="type-count">5 Properties</div>
+          <div class="type-count">5 Listings</div>
         </a>
 
       </div>

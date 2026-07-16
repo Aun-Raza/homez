@@ -6,15 +6,15 @@
 
 ?>
 
-<!-- Properties by Cities -->
+<!-- listings by Cities -->
 <section class="cities-section">
   <div class="inner">
     <div class="cities-header">
       <div class="cities-header-left">
-        <h2>Properties by Cities</h2>
+        <h2>Listings by Cities</h2>
         <p>Aliquam lacinia diam quis lacus euismod</p>
       </div>
-      <a href="<?php echo esc_url( home_url('/properties') ); ?>" class="cities-all-link">
+      <a href="<?php echo esc_url( home_url('/listings') ); ?>" class="cities-all-link">
         All Cities
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
           <line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/>
@@ -33,51 +33,51 @@
       <div class="cities-track-wrapper">
         <div class="cities-track" id="citiesTrack">
 
-          <a href="<?php echo site_url("/properties/?property_city=los-angeles"); ?>" class="city-card">
+          <a href="<?php echo site_url("/listings/?property_city=los-angeles"); ?>" class="city-card">
             <img src="<?php echo get_img_by_city("los_angeles"); ?>" alt="Los Angeles" />
             <div class="city-card-info">
               <div class="city-name">Los Angeles</div>
-              <div class="city-count">2 Properties</div>
+              <div class="city-count">2 Listings</div>
             </div>
           </a>
 
-          <a href="<?php echo site_url("/properties/?property_city=san-francisco"); ?>" class="city-card">
+          <a href="<?php echo site_url("/listings/?property_city=san-francisco"); ?>" class="city-card">
             <img src="<?php echo get_img_by_city("san_francisco"); ?>" alt="San Francisco" />
             <div class="city-card-info">
               <div class="city-name">San Francisco</div>
-              <div class="city-count">1 Property</div>
+              <div class="city-count">1 Listings</div>
             </div>
           </a>
 
-          <a href="<?php echo site_url("/properties/?property_city=new-york"); ?>" class="city-card">
+          <a href="<?php echo site_url("/listings/?property_city=new-york"); ?>" class="city-card">
             <img src="<?php echo get_img_by_city("new_york"); ?>" alt="New York" />
             <div class="city-card-info">
               <div class="city-name">New York</div>
-              <div class="city-count">10 Properties</div>
+              <div class="city-count">10 Listings</div>
             </div>
           </a>
 
-          <a href="<?php echo site_url("/properties/?property_city=chicago"); ?>" class="city-card">
+          <a href="<?php echo site_url("/listings/?property_city=chicago"); ?>" class="city-card">
             <img src="<?php echo get_img_by_city("chicago"); ?>" alt="Chicago" />
             <div class="city-card-info">
               <div class="city-name">Chicago</div>
-              <div class="city-count">1 Property</div>
+              <div class="city-count">1 Listings</div>
             </div>
           </a>
 
-          <a href="<?php echo site_url("/properties/?property_city=miami"); ?>" class="city-card">
+          <a href="<?php echo site_url("/listings/?property_city=miami"); ?>" class="city-card">
             <img src="<?php echo get_img_by_city("miami"); ?>" alt="Miami" />
             <div class="city-card-info">
               <div class="city-name">Miami</div>
-              <div class="city-count">4 Properties</div>
+              <div class="city-count">4 Listings</div>
             </div>
           </a>
 
-          <a href="<?php echo site_url("/properties/?property_city=seattle"); ?>" class="city-card">
+          <a href="<?php echo site_url("/listings/?property_city=seattle"); ?>" class="city-card">
             <img src="<?php echo get_img_by_city("seattle"); ?>" alt="Seattle" />
             <div class="city-card-info">
               <div class="city-name">Seattle</div>
-              <div class="city-count">3 Properties</div>
+              <div class="city-count">3 Listings</div>
             </div>
           </a>
 

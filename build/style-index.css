@@ -1319,7 +1319,6 @@ nav.menu-open .nav-hamburger .nav-hamburger-close {
 .hero-bg {
   position: absolute;
   inset: 0;
-  background-image: url("https://images.unsplash.com/photo-1570129477492-45c003edd2be?w=1920&q=80");
   background-size: cover;
   background-position: center 40%;
   filter: brightness(0.6);

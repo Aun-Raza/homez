@@ -46,12 +46,12 @@
     <div class="selling-right">
       <!-- Main large photo — replace src with your WordPress media URL -->
       <img class="selling-img-main"
-        src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=700&q=80"
+        src="<?php echo get_template_directory_uri() . "/assets/images/selling_house_modern.jpg"; ?>"
         alt="Modern house" />
 
       <!-- Smaller overlay photo -->
       <img class="selling-img-overlay"
-        src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=500&q=80"
+        src="<?php echo get_template_directory_uri() . "/assets/images/selling_house_modern_exterior.jpg"; ?>"
         alt="Modern house exterior" />
 
       <!-- Floating agents card -->

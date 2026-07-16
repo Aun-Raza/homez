@@ -1,3 +1,11 @@
+<?php 
+
+ function get_img_by_city(string $file_name) {
+  return get_template_directory_uri() . "/assets/images/by_cities_" . $file_name . ".jpg";
+ }
+
+?>
+
 <!-- Properties by Cities -->
 <section class="cities-section">
   <div class="inner">
@@ -26,7 +34,7 @@
         <div class="cities-track" id="citiesTrack">
 
           <a href="<?php echo site_url("/properties/?property_city=los-angeles"); ?>" class="city-card">
-            <img src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=600&q=80" alt="Los Angeles" />
+            <img src="<?php echo get_img_by_city("los_angeles"); ?>" alt="Los Angeles" />
             <div class="city-card-info">
               <div class="city-name">Los Angeles</div>
               <div class="city-count">2 Properties</div>
@@ -34,7 +42,7 @@
           </a>
 
           <a href="<?php echo site_url("/properties/?property_city=san-francisco"); ?>" class="city-card">
-            <img src="https://images.unsplash.com/photo-1449034446853-66c86144b0ad?w=600&q=80" alt="San Francisco" />
+            <img src="<?php echo get_img_by_city("san_francisco"); ?>" alt="San Francisco" />
             <div class="city-card-info">
               <div class="city-name">San Francisco</div>
               <div class="city-count">1 Property</div>
@@ -42,7 +50,7 @@
           </a>
 
           <a href="<?php echo site_url("/properties/?property_city=new-york"); ?>" class="city-card">
-            <img src="https://images.unsplash.com/photo-1534430480872-3498386e7856?w=600&q=80" alt="New York" />
+            <img src="<?php echo get_img_by_city("new_york"); ?>" alt="New York" />
             <div class="city-card-info">
               <div class="city-name">New York</div>
               <div class="city-count">10 Properties</div>
@@ -50,7 +58,7 @@
           </a>
 
           <a href="<?php echo site_url("/properties/?property_city=chicago"); ?>" class="city-card">
-            <img src="https://images.unsplash.com/photo-1477959858617-67f85cf4f1df?w=600&q=80" alt="Chicago" />
+            <img src="<?php echo get_img_by_city("chicago"); ?>" alt="Chicago" />
             <div class="city-card-info">
               <div class="city-name">Chicago</div>
               <div class="city-count">1 Property</div>
@@ -58,7 +66,7 @@
           </a>
 
           <a href="<?php echo site_url("/properties/?property_city=miami"); ?>" class="city-card">
-            <img src="https://images.unsplash.com/photo-1533106497176-45ae19e68ba2?w=600&q=80" alt="Miami" />
+            <img src="<?php echo get_img_by_city("miami"); ?>" alt="Miami" />
             <div class="city-card-info">
               <div class="city-name">Miami</div>
               <div class="city-count">4 Properties</div>
@@ -66,7 +74,7 @@
           </a>
 
           <a href="<?php echo site_url("/properties/?property_city=seattle"); ?>" class="city-card">
-            <img src="https://images.unsplash.com/photo-1502175353174-a7a70e73b362?w=600&q=80" alt="Seattle" />
+            <img src="<?php echo get_img_by_city("seattle"); ?>" alt="Seattle" />
             <div class="city-card-info">
               <div class="city-name">Seattle</div>
               <div class="city-count">3 Properties</div>

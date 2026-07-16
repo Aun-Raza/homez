@@ -1,6 +1,8 @@
+<?php $hero_bg_img_url = get_template_directory_uri() . "/assets/images/hero-background.jpg"; ?>
+
 <!-- Hero Section -->
 <section class="hero">
-  <div class="hero-bg"></div>
+  <div class="hero-bg" style="background-image: url('<?php echo esc_url($hero_bg_img_url); ?>')"></div>
   <div class="hero-content">
     <p class="hero-eyebrow">The Best Way To</p>
     <h1 class="hero-title">Find Your Dream Home</h1>

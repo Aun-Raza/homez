@@ -25,8 +25,8 @@ pageBanner(
     </ul>
   </div>
   <div class="story-media">
-    <img class="story-img-main" src="PLACEHOLDER_STORY_1.jpg" alt="Our office" />
-    <img class="story-img-sub" src="PLACEHOLDER_STORY_2.jpg" alt="Team meeting" />
+    <img class="story-img-main" src="<?php echo get_template_directory_uri() . "/assets/images/team_office.jpg"; ?>" alt="Our office" />
+    <img class="story-img-sub" src="<?php echo get_template_directory_uri() . "/assets/images/team_meeting.jpg"; ?>" alt="Team meeting" />
     <div class="story-badge">
       <div class="sb-num">16+</div>
       <div class="sb-label">Years in business</div>

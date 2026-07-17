@@ -14,7 +14,7 @@
         <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
         <circle cx="12" cy="10" r="3"/>
       </svg>
-      <input class="search-input" type="search" name="property_search" placeholder="Enter an address, neighborhood, city, or ZIP code"
+      <input class="search-input" type="search" name="property_search" placeholder="Enter an address, neighborhood, or ZIP code"
         value="<?php echo isset($_GET['property_search']) ? esc_attr(sanitize_text_field($_GET['property_search'])) : ''; ?>" />
       <div class="divider-v"></div>
       <button type="button" class="advanced-btn">
@@ -39,7 +39,7 @@
     <!-- ADVANCED FILTERS MODAL (inside the form so values submit) -->
     <?php
       $f_type  = isset($_GET['property_type'])  ? $_GET['property_type']  : '';
-      $f_city  = isset($_GET['property_city'])  ? $_GET['property_city']  : '';
+      $f_city  = isset($_GET['city'])           ? $_GET['city']           : '';
       $f_min   = isset($_GET['min_price'])      ? $_GET['min_price']      : '';
       $f_max   = isset($_GET['max_price'])      ? $_GET['max_price']      : '';
       $f_beds  = isset($_GET['bedrooms'])       ? $_GET['bedrooms']       : '';
@@ -72,14 +72,15 @@
           </div>
           <div class="filter-field">
             <label for="f-city">City</label>
-            <select id="f-city" name="property_city">
+            <select id="f-city" name="city">
               <option value=""<?php echo homez_sel($f_city, ''); ?>>Any city</option>
-              <option value="los-angeles"<?php echo homez_sel($f_city, 'los-angeles'); ?>>Los Angeles</option>
-              <option value="san-francisco"<?php echo homez_sel($f_city, 'san-francisco'); ?>>San Francisco</option>
-              <option value="new-york"<?php echo homez_sel($f_city, 'new-york'); ?>>New York</option>
+              <option value="los_angeles"<?php echo homez_sel($f_city, 'los_angeles'); ?>>Los Angeles</option>
+              <option value="san_francisco"<?php echo homez_sel($f_city, 'san_francisco'); ?>>San Francisco</option>
+              <option value="new_york"<?php echo homez_sel($f_city, 'new_york'); ?>>New York</option>
               <option value="chicago"<?php echo homez_sel($f_city, 'chicago'); ?>>Chicago</option>
               <option value="miami"<?php echo homez_sel($f_city, 'miami'); ?>>Miami</option>
               <option value="seattle"<?php echo homez_sel($f_city, 'seattle'); ?>>Seattle</option>
+              <option value="toronto"<?php echo homez_sel($f_city, 'toronto'); ?>>Toronto</option>
             </select>
           </div>
           <div class="filter-field">

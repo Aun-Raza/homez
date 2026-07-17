@@ -33,7 +33,7 @@
       <div class="cities-track-wrapper">
         <div class="cities-track" id="citiesTrack">
 
-          <a href="<?php echo site_url("/listings/?property_city=los-angeles"); ?>" class="city-card">
+          <a href="<?php echo site_url("/listings/?city=los_angeles"); ?>" class="city-card">
             <img src="<?php echo get_img_by_city("los_angeles"); ?>" alt="Los Angeles" />
             <div class="city-card-info">
               <div class="city-name">Los Angeles</div>
@@ -41,7 +41,7 @@
             </div>
           </a>
 
-          <a href="<?php echo site_url("/listings/?property_city=san-francisco"); ?>" class="city-card">
+          <a href="<?php echo site_url("/listings/?city=san_francisco"); ?>" class="city-card">
             <img src="<?php echo get_img_by_city("san_francisco"); ?>" alt="San Francisco" />
             <div class="city-card-info">
               <div class="city-name">San Francisco</div>
@@ -49,7 +49,7 @@
             </div>
           </a>
 
-          <a href="<?php echo site_url("/listings/?property_city=new-york"); ?>" class="city-card">
+          <a href="<?php echo site_url("/listings/?city=new_york"); ?>" class="city-card">
             <img src="<?php echo get_img_by_city("new_york"); ?>" alt="New York" />
             <div class="city-card-info">
               <div class="city-name">New York</div>
@@ -57,7 +57,7 @@
             </div>
           </a>
 
-          <a href="<?php echo site_url("/listings/?property_city=chicago"); ?>" class="city-card">
+          <a href="<?php echo site_url("/listings/?city=chicago"); ?>" class="city-card">
             <img src="<?php echo get_img_by_city("chicago"); ?>" alt="Chicago" />
             <div class="city-card-info">
               <div class="city-name">Chicago</div>
@@ -65,7 +65,7 @@
             </div>
           </a>
 
-          <a href="<?php echo site_url("/listings/?property_city=miami"); ?>" class="city-card">
+          <a href="<?php echo site_url("/listings/?city=miami"); ?>" class="city-card">
             <img src="<?php echo get_img_by_city("miami"); ?>" alt="Miami" />
             <div class="city-card-info">
               <div class="city-name">Miami</div>
@@ -73,10 +73,18 @@
             </div>
           </a>
 
-          <a href="<?php echo site_url("/listings/?property_city=seattle"); ?>" class="city-card">
+          <a href="<?php echo site_url("/listings/?city=seattle"); ?>" class="city-card">
             <img src="<?php echo get_img_by_city("seattle"); ?>" alt="Seattle" />
             <div class="city-card-info">
               <div class="city-name">Seattle</div>
+              <div class="city-count">3 Listings</div>
+            </div>
+          </a>
+
+          <a href="<?php echo site_url("/listings/?city=toronto"); ?>" class="city-card">
+            <img src="<?php echo get_img_by_city("toronto"); ?>" alt="Toronto" />
+            <div class="city-card-info">
+              <div class="city-name">Toronto</div>
               <div class="city-count">3 Listings</div>
             </div>
           </a>

@@ -19,9 +19,11 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var _modules_PropertyGallery__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! ./modules/PropertyGallery */ "./src/modules/PropertyGallery.js");
 /* harmony import */ var _modules_Accordion__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! ./modules/Accordion */ "./src/modules/Accordion.js");
 /* harmony import */ var _modules_Like__WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__(/*! ./modules/Like */ "./src/modules/Like.js");
+/* harmony import */ var _modules_GoogleMap__WEBPACK_IMPORTED_MODULE_10__ = __webpack_require__(/*! ./modules/GoogleMap */ "./src/modules/GoogleMap.js");
 
 
 // Our modules / classes
+
 
 
 
@@ -40,6 +42,7 @@ new _modules_ReviewTestimony__WEBPACK_IMPORTED_MODULE_6__["default"]();
 new _modules_PropertyGallery__WEBPACK_IMPORTED_MODULE_7__["default"]();
 new _modules_Accordion__WEBPACK_IMPORTED_MODULE_8__["default"]();
 new _modules_Like__WEBPACK_IMPORTED_MODULE_9__["default"]();
+new _modules_GoogleMap__WEBPACK_IMPORTED_MODULE_10__["default"]();
 
 /***/ },
 
@@ -171,6 +174,75 @@ class FeaturedListing {
   }
 }
 /* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (FeaturedListing);
+
+/***/ },
+
+/***/ "./src/modules/GoogleMap.js"
+/*!**********************************!*\
+  !*** ./src/modules/GoogleMap.js ***!
+  \**********************************/
+(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__)
+/* harmony export */ });
+class GoogleMap {
+  constructor() {
+    this.maps = Array.from(document.querySelectorAll('.acf-map'));
+    if (!this.maps.length) return;
+    this.init();
+  }
+  init() {
+    this.maps.forEach(mapEl => this.renderMap(mapEl));
+  }
+  renderMap(mapEl) {
+    const markers = Array.from(mapEl.querySelectorAll('.marker'));
+    const map = new google.maps.Map(mapEl, {
+      zoom: 16,
+      center: {
+        lat: 0,
+        lng: 0
+      },
+      scrollwheel: false,
+      styles: [
+      // Optional — clean map style
+      {
+        featureType: 'poi',
+        stylers: [{
+          visibility: 'off'
+        }]
+      }]
+    });
+    const bounds = new google.maps.LatLngBounds();
+    markers.forEach(markerEl => {
+      const lat = parseFloat(markerEl.dataset.lat);
+      const lng = parseFloat(markerEl.dataset.lng);
+      const latLng = new google.maps.LatLng(lat, lng);
+      const content = markerEl.innerHTML;
+      const marker = new google.maps.Marker({
+        position: latLng,
+        map: map
+      });
+
+      // Info window on click
+      const infoWindow = new google.maps.InfoWindow({
+        content
+      });
+      marker.addListener('click', () => infoWindow.open(map, marker));
+      bounds.extend(latLng);
+    });
+
+    // Center map on markers
+    if (markers.length === 1) {
+      map.setCenter(bounds.getCenter());
+      map.setZoom(15);
+    } else {
+      map.fitBounds(bounds);
+    }
+  }
+}
+/* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (GoogleMap);
 
 /***/ },
 

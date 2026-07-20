@@ -270,12 +270,17 @@ pageBanner(
           <div class="detail-row"><span class="dk">Country</span><span class="dv"><?php echo $country; ?></span></div>
         </div>
         <div class="map-placeholder">
-          <!-- Drop a real map iframe here -->
-          <div class="map-pin">
-            <svg width="40" height="40" viewBox="0 0 24 24" fill="currentColor" stroke="none"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/><circle cx="12" cy="9" r="2.5" fill="#fff"/></svg>
-            <span><?php echo "$address, $city"; ?></span>
+          <div class="acf-map">
+            <?php 
+              $mapLocation = get_field("map_location");
+              $lat = $mapLocation["lat"];
+              $lng = $mapLocation["lng"];
+            ?>
+            <div class="marker" data-lat="<?php echo $lat; ?>" data-lng="<?php echo $lng; ?>">
+              <h3><?php echo "$address, $city"; ?></h3>
+            </div>
           </div>
-          <div class="map-coords">49.2827° N, 123.1207° W</div>
+          <div class="map-coords"><?php echo $lat; ?>°, <?php echo $lng; ?>°</div>
         </div>
       </div>
 

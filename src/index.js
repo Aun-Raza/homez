@@ -10,6 +10,7 @@ import ReviewTestimony from './modules/ReviewTestimony';
 import PropertyGallery from './modules/PropertyGallery';
 import Accordion from './modules/Accordion';
 import Like from './modules/Like';
+import GoogleMap from './modules/GoogleMap';
 
 new MobileNav();
 new PropertiesByCities();
@@ -20,3 +21,4 @@ new ReviewTestimony();
 new PropertyGallery();
 new Accordion();
 new Like();
+new GoogleMap();

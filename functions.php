@@ -15,6 +15,7 @@ function add_real_estate_features() {
 add_action("after_setup_theme", "add_real_estate_features");
 
 function add_real_estate_files() {
+  wp_enqueue_script("googleMap", "//maps.googleapis.com/maps/api/js?key=AIzaSyDhPXJxIzPhJUM5Kj_kFdU_C8GzsfaZtpc", NULL, "1.0", true);
   wp_enqueue_script("real_estate-js", get_theme_file_uri("/build/index.js"), [], "1.0", true);
   wp_enqueue_style(
     'real-estate-font-poppins',
@@ -72,6 +73,13 @@ function homez_toggle_like() {
   wp_send_json_success(['liked' => $liked]);
 }
 add_action('wp_ajax_homez_toggle_like', 'homez_toggle_like');
+
+function realEstateMapKey($api) {
+  $api["key"] = "AIzaSyDhPXJxIzPhJUM5Kj_kFdU_C8GzsfaZtpc";
+  return $api;
+}
+
+add_filter("acf/fields/google_map/api", "realEstateMapKey");
 
 function pageBanner($title, $text, $nav_list) { ?>
   <div class="page-banner">

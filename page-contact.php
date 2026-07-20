@@ -131,12 +131,16 @@ pageBanner(
 <!-- MAP -->
 <div class="contact-map">
   <div class="map-placeholder">
-    <!-- Drop a real map iframe here:
-    <iframe loading="lazy" allowfullscreen src="https://www.google.com/maps?q=...&output=embed"></iframe> -->
-    <div class="map-pin">
-      <svg width="40" height="40" viewBox="0 0 24 24" fill="currentColor" stroke="none"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/><circle cx="12" cy="9" r="2.5" fill="#fff"/></svg>
-      <span>128 Riverside Ave, Vancouver</span>
+    <div class="acf-map">
+    <?php 
+      $lat = 49.26;
+      $lng = -123.11;
+    ?>
+    <div class="marker" data-lat="<?php echo $lat; ?>" data-lng="<?php echo $lng; ?>">
+      <h3>128 Riverside Ave, Vancouver</h3>
     </div>
+    </div>
+    <div class="map-coords"><?php echo $lat; ?>°, <?php echo $lng; ?>°</div>
   </div>
 </div>
 
